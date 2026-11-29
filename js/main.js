@@ -174,9 +174,13 @@ if (visor && typeof visor.showModal === 'function') {
         e.preventDefault();
         items = propios;
         opener = item;
-        // Comentario de Noir sobre el proyecto (data-noir de la figura); sin comentario no se muestra
-        visorNoir.querySelector('.visor-noir-texto').textContent = galeria.dataset.noir || '';
-        visorNoir.hidden = !galeria.dataset.noir;
+        // Comentario de Noir sobre el proyecto (data-noir de la figura); sin comentario no se muestra.
+        // Varios comentarios separados por «||» van rotando: uno distinto cada vez que se abre
+        const frases = (galeria.dataset.noir || '').split('||').map(f => f.trim()).filter(Boolean);
+        const vez = Number(galeria.dataset.noirVez || 0);
+        galeria.dataset.noirVez = vez + 1;
+        visorNoir.querySelector('.visor-noir-texto').textContent = frases.length ? frases[vez % frases.length] : '';
+        visorNoir.hidden = !frases.length;
         mostrar(i);
         visor.classList.toggle('visor-una', items.length === 1);
         visor.showModal();

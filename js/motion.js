@@ -25,7 +25,7 @@ const REVEAL = [
   'main > section:not(.hero) > .wrap > h2',
   '.section-intro',
   '.about .photo', '.about .wrap > div:last-child',
-  '.service', '.step', '.expediente > *', '.testimonio',
+  '.service', '.step', '.expediente > *', '.testimonio', '.cert',
   '.journey-grid > div', '.skills-grid > div',
   '.contact-direct', '.contact form'
 ].join(',');

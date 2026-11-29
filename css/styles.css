@@ -601,11 +601,26 @@ main > section + section::after {
 .timeline h4 { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.2; }
 .timeline h4 + p { color: var(--muted); }
 .timeline h4 + p::first-letter { text-transform: uppercase; }
-/* «Ver título»: enlace discreto que abre la imagen en el visor */
-.visor-enlace { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; white-space: nowrap; }
-.visor-enlace:hover { color: var(--accent); }
 
 /* ===== Habilidades ===== */
+/* ===== Títulos y certificados: tarjetas como las de Servicios; el título, destacado con borde dorado ===== */
+.certs h2 { margin-bottom: 3rem; }
+.certs-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.5rem; align-items: start; }
+.cert {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .45rem;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.cert svg { width: 30px; height: 30px; color: var(--accent); margin-bottom: .7rem; }
+.cert h3 { font-size: 1.55rem; line-height: 1.2; }
+.cert-meta { color: var(--muted); font-size: 1rem; }
+.cert-destacado { border-color: var(--gold); box-shadow: var(--shadow-md); }
+.cert-destacado .btn { margin-top: .9rem; }
+.cert-distincion { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.cert-estado { font-size: .8rem; padding: .15rem .6rem; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; color: var(--muted); }
 .skills { background: var(--bg-alt); }
 .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
 .skills-grid h3 { font-size: 1.45rem; margin-bottom: 1.5rem; color: var(--text); }
@@ -1030,7 +1045,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 }
 @media (max-width: 720px) {
   section { padding: 5rem 0; }
-  .testimonials-grid, .journey-grid, .steps { grid-template-columns: 1fr; }
+  .testimonials-grid, .journey-grid, .steps, .certs-grid { grid-template-columns: 1fr; }
   /* Espacio al final para que el botón flotante no tape el pie */
   footer { padding-bottom: 6rem; }
   .ficha dl > div { grid-template-columns: 1fr; gap: .3rem; }
