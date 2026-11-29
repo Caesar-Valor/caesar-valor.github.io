@@ -56,7 +56,7 @@
         <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
         <a href="#contacto" class="btn btn-ghost">Contáctame</a>
         <!-- Abre la vista previa del CV (.visor-cv, al final). Al cambiar el CV, sube ?v= aquí y en .visor-cv -->
-        <a href="cv/cesar-valenzuela-cv.pdf?v=2026-11" class="btn btn-ghost cv-abrir">
+        <a href="cv/cesar-valenzuela-cv.pdf?v=2026-11-29" class="btn btn-ghost cv-abrir">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
           Ver CV
         </a>
@@ -168,42 +168,48 @@
     </div>
     <p class="filtros-estado sr-only" aria-live="polite"></p>
 
-    <!-- Casos reales de un mismo cliente: el texto no lo nombra, pero la demo de la web sí (ver NOTAS.md) -->
-    <article class="expediente" data-cat="web">
-      <figure class="shot shot-img galeria" data-noir="Tres servicios en un solo sitio y pedidos que llegan completos por WhatsApp. Ni un plato se pierde por el camino.">
+    <article class="expediente" data-cat="sistemas">
+      <figure class="shot shot-img galeria" data-noir="Dieciséis lugares en la sala y ni uno repetido. Cada pago con su fecha y su forma: así da gusto llevar las cuentas.">
         <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-        <a class="zoom" href="img/demo-web-carta.webp" data-w="1200" data-h="749"><img src="img/demo-web-carta.webp" alt="Carta del restaurante en la web: secciones, filtros por tipo de comida y platos con precio por tamaño" width="1200" height="749" loading="lazy"></a>
+        <a class="zoom" href="img/panel-clases-1.webp" data-w="2160" data-h="1350"><img src="img/panel-clases-1.webp" alt="Agenda semanal del panel: clases por día con su ocupación y, al lado, el detalle de una clase con la sala de 16 lugares y la lista de alumnas" width="1200" height="750" loading="lazy"></a>
+        <div class="shot-strip">
+          <a class="zoom" href="img/panel-reservas-1.webp" data-w="2160" data-h="1350"><img src="img/panel-reservas-1-mini.webp" alt="Reservar para una clienta: búsqueda, lugar libre en la sala y pago marcado como pagado con forma de pago y fecha" width="640" height="400" loading="lazy"></a>
+          <a class="zoom" href="img/panel-clientas-1.webp" data-w="2160" data-h="1350"><img src="img/panel-clientas-1-mini.webp" alt="Control de membresías: contadores, membresías por renovar con sus lugares fijos y lista de clientas" width="640" height="400" loading="lazy"></a>
+          <a class="zoom" href="img/panel-pagos-1.webp" data-w="2160" data-h="1350"><img src="img/panel-pagos-1-mini.webp" alt="Registro de pagos con filtros por fecha, forma de pago y banco, total y desglose por forma de pago" width="640" height="400" loading="lazy"></a>
+          <a class="zoom" href="img/panel-ingresos-1.webp" data-w="2160" data-h="1350"><img src="img/panel-ingresos-1-mini.webp" alt="Ingresos por mes y por forma de pago" width="640" height="400" loading="lazy"></a>
+        </div>
       </figure>
       <div class="expediente-body">
         <p class="expediente-num">Expediente 01 · Caso real</p>
-        <h3>Web para clínica de nutrición y restaurante saludable</h3>
+        <h3>Sistema de reservas y panel administrativo para un estudio de barre y pilates</h3>
         <div class="caso">
           <div class="caso-bloque">
             <h4>El problema</h4>
-            <p>Un negocio de La Vega que reúne consulta de nutrición, restaurante saludable y un estudio de barre y pilates necesitaba presentar sus tres servicios en un solo sitio y recibir pedidos sin errores.</p>
+            <p>Un estudio boutique de barre y pilates llevaba las reservas por WhatsApp y los pagos y las membresías en hojas de cálculo. Necesitaba que las clientas reservaran solas su lugar en la sala y que el equipo tuviera en un solo sitio las clases, las membresías y los cobros.</p>
           </div>
           <div class="caso-bloque">
             <h4>La solución</h4>
-            <p>Una web de varias páginas con la carta completa, filtros por tipo de comida (alto en proteína, keto, sin gluten, ligero) y un pedido que se arma en la web y llega completo por WhatsApp. Incluye planes, consulta nutricional, un panel de demostración para cambiar el plato de la semana o marcar platos agotados sin tocar código, y una sección del estudio con su horario y reservas de demostración por lugar en la sala.</p>
+            <p>Reserva en línea con el lugar elegido en la sala y lista de espera, y un panel con acceso por rol (dueña, asistente e instructoras): agenda semanal, reservar o mover a una clienta sin cancelar, asistencia, membresías con renovación y lugares fijos, cobros pendientes (transferencias con comprobante y enlaces de pago con tarjeta), un registro de pagos con filtros y exportación a Excel, e ingresos por mes. Los recordatorios de clase salen solos por correo y WhatsApp, con límites de envío.</p>
           </div>
           <div class="caso-bloque">
             <h4>Mi aporte</h4>
-            <p>Diseño y desarrollo completo, con modo oscuro, animaciones que respetan la opción de reducir movimiento y datos estructurados para buscadores.</p>
+            <p>Diseño y desarrollo completo. La lógica vive en funciones de PostgreSQL con permisos por rol (la web nunca lee las tablas directamente), con verificación en dos pasos, migraciones con respaldo previo y pruebas automáticas de la base de datos y de la interfaz en tres tamaños de pantalla.</p>
           </div>
         </div>
         <div class="project-links">
-          <a href="https://caesar-valor.github.io/nutribel/index.html" class="btn btn-primary" target="_blank" rel="noopener">Ver demo</a>
-          <a href="https://github.com/Caesar-Valor/nutribel" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+          <!-- Repositorio privado: main.js muestra el botón y, al pulsarlo, el aviso de Noir; sin JavaScript queda la etiqueta -->
+          <button type="button" class="btn btn-ghost repo-privado" data-repo="reservas" data-dueno="cliente" hidden>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            Ver código en GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span>
-          </a>
+            Ver código en GitHub
+          </button>
+          <p class="codigo-privado">Código privado · proyecto de cliente</p>
         </div>
       </div>
-      <aside class="ficha" aria-label="Ficha técnica: Web para clínica de nutrición y restaurante saludable">
+      <aside class="ficha" aria-label="Ficha técnica: Sistema de reservas y panel administrativo para un estudio de barre y pilates">
         <p class="ficha-title">Ficha técnica</p>
         <dl>
-          <div><dt>Tecnologías</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Motion</li><li>SEO</li></ul></dd></div>
-          <div><dt>Estado</dt><dd>Entregada · en revisión con el cliente</dd></div>
+          <div><dt>Tecnologías</dt><dd><ul class="tags"><li>JavaScript</li><li>PostgreSQL</li><li>Supabase</li><li>Node.js</li><li>Playwright</li></ul></dd></div>
+          <div><dt>Estado</dt><dd>En uso en el estudio</dd></div>
           <div><dt>Mi rol</dt><dd>Diseño y desarrollo completo</dd></div>
         </dl>
       </aside>
@@ -224,7 +230,7 @@
         <div class="caso">
           <div class="caso-bloque">
             <h4>El problema</h4>
-            <p>El mismo restaurante necesitaba llevar en un solo sistema las mesas, las comandas a cocina y bar, el cobro y el cuadre de caja.</p>
+            <p>Un restaurante necesitaba llevar en un solo sistema las mesas, las comandas a cocina y bar, el cobro y el cuadre de caja.</p>
           </div>
           <div class="caso-bloque">
             <h4>La solución</h4>
@@ -594,9 +600,10 @@
       <div>
         <h3>Formación</h3>
         <ol class="timeline">
-          <li>
-            <h4>TSU en Programación Computacional</h4>
-            <p>ITESPF</p>
+          <!-- .galeria: «Ver título» se abre en el visor de capturas (main.js); sin JavaScript abre la imagen -->
+          <li class="galeria">
+            <h4>Técnico Superior en Programación Computacional · Summa Cum Laude</h4>
+            <p>ITESPF · graduado en noviembre de 2026 · <a class="visor-enlace" href="img/titulo-tsu.webp" data-w="1200" data-h="1550" data-alt="Título de Técnico Superior en Programación Computacional, Summa Cum Laude, ITESPF, 2026">Ver título</a></p>
           </li>
           <li>
             <h4>CS50's Introduction to Programming with Python</h4>
@@ -773,7 +780,7 @@
 </dialog>
 
 <!-- Vista previa del CV: lo abre main.js desde el botón "Ver CV". La CSP no deja incrustar el PDF, así que se muestra
-     una imagen de la página. Al actualizar el CV: regenera img/cv-vista-previa.webp, el tamaño en KB y sube ?v=2026-11
+     una imagen de la página. Al actualizar el CV: regenera img/cv-vista-previa.webp, el tamaño en KB y sube ?v=2026-11-29
      aquí y en el botón del inicio, para que nadie vea una copia vieja guardada en caché -->
 <dialog class="visor visor-cv" aria-labelledby="cv-titulo">
   <div class="visor-barra">
@@ -783,16 +790,16 @@
     </button>
   </div>
   <div class="visor-imagen">
-    <img class="visor-img" src="img/cv-vista-previa.webp?v=2026-11" alt="Vista previa del currículum de Cesar Valenzuela, desarrollador Python" width="1240" height="1755">
+    <img class="visor-img" src="img/cv-vista-previa.webp?v=2026-11-29" alt="Vista previa del currículum de Cesar Valenzuela, desarrollador Python" width="1240" height="1755">
   </div>
   <div class="visor-info">
     <p class="visor-texto">PDF · 1 página · 103 KB</p>
     <div class="visor-cv-acciones">
-      <a href="cv/cesar-valenzuela-cv.pdf?v=2026-11" class="btn btn-primary" download="CV_Cesar_Valenzuela_Desarrollador_Python.pdf">
+      <a href="cv/cesar-valenzuela-cv.pdf?v=2026-11-29" class="btn btn-primary" download="CV_Cesar_Valenzuela_Desarrollador_Python.pdf">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
         Descargar PDF
       </a>
-      <a href="cv/cesar-valenzuela-cv.pdf?v=2026-11" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Abrir en el navegador</a>
+      <a href="cv/cesar-valenzuela-cv.pdf?v=2026-11-29" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Abrir en el navegador</a>
     </div>
   </div>
 </dialog>

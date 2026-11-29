@@ -601,6 +601,9 @@ main > section + section::after {
 .timeline h4 { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.2; }
 .timeline h4 + p { color: var(--muted); }
 .timeline h4 + p::first-letter { text-transform: uppercase; }
+/* «Ver título»: enlace discreto que abre la imagen en el visor */
+.visor-enlace { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; white-space: nowrap; }
+.visor-enlace:hover { color: var(--accent); }
 
 /* ===== Habilidades ===== */
 .skills { background: var(--bg-alt); }

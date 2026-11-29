@@ -136,7 +136,7 @@ if (filtros) {
   filtros.hidden = false;
 }
 
-// Capturas de proyectos: cada miniatura (.galeria-item) o captura (.zoom) es un enlace a la imagen
+// Capturas de proyectos: cada miniatura (.galeria-item), captura (.zoom) o enlace de texto (.visor-enlace) va a la imagen
 // grande (funciona sin JavaScript); aquí se abre en el visor (<dialog>), con flechas para pasar y
 // Esc o clic fuera para cerrar. Las capturas sueltas llevan una lupa para que se vea que se amplían
 const LUPA_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>';
@@ -153,7 +153,7 @@ if (visor && typeof visor.showModal === 'function') {
   function mostrar(i) {
     actual = (i + items.length) % items.length;
     const item = items[actual];
-    const alt = item.querySelector('img').alt;
+    const alt = item.dataset.alt || item.querySelector('img').alt;  // .visor-enlace (texto, sin miniatura) lleva data-alt
     // Medidas reales antes de cargar: el visor no salta al cambiar de imagen
     visorImg.width = item.dataset.w;
     visorImg.height = item.dataset.h;
@@ -165,7 +165,7 @@ if (visor && typeof visor.showModal === 'function') {
   }
 
   document.querySelectorAll('.galeria').forEach(galeria => {
-    const propios = [...galeria.querySelectorAll('.galeria-item, .zoom')];
+    const propios = [...galeria.querySelectorAll('.galeria-item, .zoom, .visor-enlace')];
     propios.forEach((item, i) => {
       item.setAttribute('aria-haspopup', 'dialog');
       if (item.matches('.zoom')) item.insertAdjacentHTML('beforeend', '<span class="zoom-lupa">' + LUPA_SVG + '</span>');
