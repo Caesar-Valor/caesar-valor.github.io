@@ -568,6 +568,12 @@ main > section + section::after {
 .testimonio blockquote p::before { content: '\201C'; color: var(--gold); margin-right: .1em; }
 .testimonio blockquote p::after { content: '\201D'; color: var(--gold); margin-left: .1em; }
 .testimonio .btn { align-self: flex-start; }
+.testimonio { margin: 0; }
+/* Un solo testimonio: ocupa el ancho, sin dejar media fila vacía */
+.testimonio:only-child { grid-column: 1 / -1; max-width: 46rem; }
+.testimonio blockquote { margin: 0; }
+.testimonio cite { display: block; font-style: normal; }
+.testimonio-biz { display: block; }
 
 /* ===== Trayectoria: línea de tiempo ===== */
 .journey h2 { margin-bottom: 3rem; }
