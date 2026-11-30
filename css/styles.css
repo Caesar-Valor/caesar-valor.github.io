@@ -14,16 +14,16 @@
 
 /* ===== Temas: día (por defecto) y noche ===== */
 :root {
-  --bg: #EDE3D1;
+  --bg: #F3ECE0;
   --bg-alt: #E4D7C1;        /* secciones alternas */
-  --surface: #F7F1E6;
+  --surface: #FBF8F3;
   --border: #D6C7AE;
   --text: #1F1A17;
   --muted: #5A4F44;
   --accent: #7A2233;
-  --gold: #9A7A3A;          /* solo decoración, nunca texto */
+  --gold: #9A7A3A;          /* solo líneas y detalles (íconos, rayas), nunca texto ni segundo acento */
   --on-accent: #FBF8F2;     /* texto sobre --accent */
-  --prompt: #176C3D;        /* esmeralda de ">_ desarrollador python" (4.5:1 sobre --bg-alt) */
+  --prompt: #176C3D;        /* verde técnico: solo etiquetas de tecnología y código (4.5:1 sobre --bg-alt) */
   --shadow-sm: 0 1px 2px rgba(31, 26, 23, .05);
   --shadow-md: 0 1px 2px rgba(31, 26, 23, .05), 0 8px 20px -12px rgba(31, 26, 23, .16);
   --shadow-lg: 0 2px 4px rgba(31, 26, 23, .06), 0 14px 30px -14px rgba(31, 26, 23, .22);
@@ -38,8 +38,8 @@
 [data-theme="dark"] {
   --bg: #121110;
   --bg-alt: #1A1817;        /* secciones alternas */
-  --surface: #1E1C1A;
-  --border: #2E2A27;
+  --surface: #24211E;       /* tarjetas un poco más separadas del fondo */
+  --border: #3A3531;
   --text: #EDE3CE;
   --muted: #B8A98E;
   --accent: #B08A3E;
@@ -84,7 +84,9 @@ a { color: inherit; }
 
 .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 1.5rem; }
 section { padding: 8rem 0; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: 0; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: 0; }
+/* Cormorant solo en H1 y H2; del H3 para abajo, Inter */
+h3, h4 { font-family: var(--font-body); font-weight: 600; letter-spacing: -.01em; }
 h1, h2 { font-weight: 700; }
 h2 {
   font-size: clamp(2.2rem, 4.4vw, 3rem);
@@ -123,7 +125,7 @@ main > section + section::after {
 }
 .btn-primary { background: var(--accent); color: var(--on-accent); }
 .btn-primary:hover { background: color-mix(in srgb, var(--accent) 85%, var(--text)); }
-.btn-ghost { border-color: var(--gold); color: var(--text); }
+.btn-ghost { border-color: var(--gold); color: var(--text); background: transparent; }  /* también en <button>, que trae fondo gris del navegador */
 .btn-ghost:hover { background: color-mix(in srgb, var(--gold) 12%, transparent); }
 .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 
@@ -279,7 +281,6 @@ main > section + section::after {
 .about p + p { color: var(--muted); font-size: 1.05rem; margin-top: 1rem; }
 
 /* ===== Servicios ===== */
-#servicios { background: var(--bg-alt); }
 .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
 .service {
   position: relative;  /* para el brillo del hover (::after) */
@@ -289,12 +290,11 @@ main > section + section::after {
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
 }
-.service svg { width: 30px; height: 30px; color: var(--accent); margin-bottom: 1.2rem; }
-.service h3 { font-size: 1.55rem; line-height: 1.2; margin-bottom: .5rem; }
+.service svg { width: 30px; height: 30px; color: var(--gold); margin-bottom: 1.2rem; }
+.service h3 { font-size: 1.2rem; line-height: 1.3; margin-bottom: .5rem; }
 .service p { color: var(--muted); font-size: 1rem; }
 
 /* ===== Cómo trabajo ===== */
-.process h2 { margin-bottom: 3rem; }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; list-style: none; }
 .step {
   position: relative;  /* para el brillo del hover (::after) */
@@ -306,13 +306,13 @@ main > section + section::after {
 }
 .step-num {
   display: block;
-  font-family: var(--font-display); font-weight: 700; font-size: 2.4rem; line-height: 1;
+  font-family: var(--font-body); font-weight: 700; font-size: 2.4rem; line-height: 1;
   font-variant-numeric: lining-nums;  /* cifras alineadas: "01" en vez de "oı" */
-  color: var(--accent);
+  color: var(--muted);
   padding-bottom: .9rem; margin-bottom: 1rem;
   border-bottom: 1px solid var(--border);
 }
-.step h3 { font-size: 1.5rem; line-height: 1.2; margin-bottom: .45rem; }
+.step h4 { font-size: 1.1rem; line-height: 1.3; margin-bottom: .45rem; }
 .step p { color: var(--muted); font-size: .98rem; }
 
 /* ===== Proyectos: expedientes ===== */
@@ -357,10 +357,10 @@ main > section + section::after {
 .shot-note { font-size: .78rem; color: var(--muted); text-align: center; padding: .6rem; border-top: 1px solid var(--border); }
 
 .expediente-num { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: .5rem; }
-.expediente h3 { font-size: 1.95rem; line-height: 1.15; margin-bottom: .6rem; }
+.expediente h3 { font-size: 1.55rem; line-height: 1.25; margin-bottom: .6rem; }
 /* Problema / solución / aporte */
 .caso { display: grid; gap: 1.25rem; margin: 1.2rem 0 1.6rem; }
-.caso-bloque h4 { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+.caso-bloque h4 { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text); margin-bottom: .3rem; }
 .caso-bloque p { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 60ch; }
 .caso-bloque p + p { margin-top: .6rem; }
 .caso-bloque strong { color: var(--text); font-weight: 600; }
@@ -381,7 +381,7 @@ main > section + section::after {
 .noir-llave[open] { display: grid; }
 .noir-llave::backdrop { background: rgba(18, 17, 16, .6); }
 .noir-llave-img { width: 96px; height: auto; border-radius: 4px; }
-.noir-llave-quien { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; line-height: 1.1; margin-bottom: .35rem; }
+.noir-llave-quien { font-family: var(--font-body); font-size: 1.3rem; font-weight: 600; line-height: 1.1; margin-bottom: .35rem; }
 .noir-llave-texto { font-size: .95rem; line-height: 1.6; color: var(--muted); margin-bottom: 1rem; }
 .noir-llave-ok { cursor: pointer; }
 
@@ -480,7 +480,7 @@ main > section + section::after {
   background: var(--bg); border-left: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
   transform: rotate(45deg);
 }
-.visor-noir-quien { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--accent); margin-right: .2rem; }
+.visor-noir-quien { font-family: var(--font-body); font-size: 1.05rem; font-weight: 700; color: var(--text); margin-right: .2rem; }
 .visor-noir-texto { font-style: italic; }
 .visor-btn {
   display: grid; place-items: center; width: 44px; height: 44px;
@@ -494,14 +494,8 @@ main > section + section::after {
 .visor-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .visor-una :is([data-paso], .visor-cuenta) { display: none; }
 /* Vista previa del CV: el mismo visor, con título y los botones de descargar y abrir en la columna derecha */
-.visor-cv-titulo { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; line-height: 1.1; }
-.visor-cv-acciones { display: grid; gap: .75rem; margin-top: 1rem; }
-.visor-cv-acciones .btn { justify-content: center; }
-.visor-cv-acciones .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 720px) {
   /* En el celular los botones van antes de la página del CV, sin tener que bajar */
-  .visor-cv[open] { display: flex; flex-direction: column; }
-  .visor-cv .visor-imagen { order: 1; }
   .visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; overflow-y: auto; }
   .visor[open] { display: block; }
   .visor-barra { position: sticky; top: 0; z-index: 2; padding: .5rem .75rem; background: var(--surface); border-bottom: 1px solid var(--border); }
@@ -519,30 +513,17 @@ main > section + section::after {
   border-radius: var(--radius);
   padding: 1.2rem 1.4rem;
 }
-.ficha-title { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; margin-bottom: .7rem; }
+.ficha-title { font-family: var(--font-body); font-weight: 700; font-size: 1.2rem; margin-bottom: .7rem; }
 .ficha dl { display: grid; gap: .75rem; }
 .ficha dl > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; align-items: baseline; }
 .ficha dt { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .ficha dd { font-size: .95rem; }
 .ficha-nota { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--border); font-size: .9rem; color: var(--muted); }
-.ficha-nota svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--accent); }
+.ficha-nota svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--gold); }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; }
-.tags li { font-size: .8rem; padding: .15rem .6rem; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; color: var(--muted); }
+.tags li { font-family: var(--font-mono); font-size: .76rem; padding: .15rem .55rem; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; color: var(--prompt); }
 
 /* ===== Testimonios ===== */
-.testimonials { background: var(--bg-alt); }
-.testimonials h2 { margin-bottom: 3rem; }
-/* Mientras no haya testimonios reales */
-.testimonials-soon {
-  max-width: 40ch;
-  padding-left: 1.4rem;
-  border-left: 2px solid var(--gold);
-  font-family: var(--font-display); font-weight: 600;
-  font-size: clamp(1.35rem, 2.6vw, 1.7rem); line-height: 1.35;
-  color: var(--muted);
-}
-.testimonials h2:has(+ .testimonials-soon) { margin-bottom: 1.5rem; }
-.testimonials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
 .testimonio {
   display: flex; flex-direction: column; gap: 1.4rem;
   padding: 2rem;
@@ -559,12 +540,12 @@ main > section + section::after {
   border-radius: 50%;
   border: 1px solid var(--gold);
   background: var(--bg);
-  font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; color: var(--text);
+  font-family: var(--font-body); font-weight: 600; font-size: 1.3rem; color: var(--text);
   object-fit: cover;
 }
 .testimonio-name { font-weight: 600; }
 .testimonio-biz { font-size: .9rem; color: var(--muted); }
-.testimonio blockquote { flex: 1; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.4; }
+.testimonio blockquote { flex: 1; font-family: var(--font-body); font-weight: 500; font-size: 1.1rem; line-height: 1.6; }
 .testimonio blockquote p::before { content: '\201C'; color: var(--gold); margin-right: .1em; }
 .testimonio blockquote p::after { content: '\201D'; color: var(--gold); margin-left: .1em; }
 .testimonio .btn { align-self: flex-start; }
@@ -577,8 +558,6 @@ main > section + section::after {
 
 /* ===== Trayectoria: línea de tiempo ===== */
 .journey h2 { margin-bottom: 3rem; }
-.journey-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4rem; }
-.journey-grid h3 { font-size: 1.6rem; margin-bottom: 1.6rem; }
 .timeline { position: relative; list-style: none; padding-left: 2rem; display: grid; gap: 2rem; }
 /* Línea vertical */
 .timeline::before {
@@ -598,7 +577,7 @@ main > section + section::after {
 /* Si la entrada vuelve a tener fecha, el punto se alinea con ella */
 .timeline li:has(.timeline-date)::before { top: .35rem; }
 .timeline-date { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .2rem; }
-.timeline h4 { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.2; }
+.timeline h4 { font-size: 1.15rem; line-height: 1.3; }
 .timeline h4 + p { color: var(--muted); }
 .timeline h4 + p::first-letter { text-transform: uppercase; }
 
@@ -614,16 +593,52 @@ main > section + section::after {
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
 }
-.cert svg { width: 30px; height: 30px; color: var(--accent); margin-bottom: .7rem; }
-.cert h3 { font-size: 1.55rem; line-height: 1.2; }
+.cert svg { width: 30px; height: 30px; color: var(--gold); margin-bottom: .7rem; }
+.cert h3 { font-size: 1.25rem; line-height: 1.3; }
 .cert-meta { color: var(--muted); font-size: 1rem; }
 .cert-destacado { border-color: var(--gold); box-shadow: var(--shadow-md); }
 .cert-destacado .btn { margin-top: .9rem; }
-.cert-distincion { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.cert-distincion { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text); }
 .cert-estado { font-size: .8rem; padding: .15rem .6rem; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; color: var(--muted); }
+/* ===== Casos: cifras, arquitectura, otros proyectos ===== */
+.cifras { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: .6rem; }
+.cifras li { display: flex; flex-direction: column; gap: .15rem; padding: .75rem .85rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.cifra-num { font-size: 1.55rem; font-weight: 700; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+.cifra-txt { font-size: .8rem; line-height: 1.3; color: var(--muted); }
+/* Diagrama de arquitectura: pasos con texto real; en el celular, uno debajo del otro */
+.arq { margin: 1.6rem 0 0; }
+.arq figcaption { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text); margin-bottom: .55rem; }
+.arq-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.15rem; }
+.arq-pasos li { position: relative; display: grid; grid-template-columns: 8.5rem 1fr; align-items: baseline; gap: .2rem .9rem; padding: .55rem .8rem; border: 1px solid var(--gold); border-radius: var(--radius); background: var(--bg); }
+/* Flecha entre pasos (decorativa: el orden lo da la lista) */
+.arq-pasos li + li::before { content: '↓' / ''; position: absolute; left: 1.4rem; top: -1.12rem; color: var(--gold); font-weight: 700; line-height: 1; }
+.arq-pasos b { font-size: .88rem; }
+.arq-pasos span { font-size: .78rem; line-height: 1.4; color: var(--muted); }
+.testimonio-caso { margin-top: 1.6rem; padding: 1.4rem 1.5rem; gap: 1rem; }
+.testimonio-caso blockquote { font-size: 1rem; }
+.otros-titulo { font-size: 1.25rem; margin: 4.5rem 0 1.4rem; }
+.otros-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+.otro { display: flex; flex-direction: column; gap: .55rem; padding: 1.4rem 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.otro h4 { font-size: 1.05rem; line-height: 1.3; display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+.otro-nota { font-family: var(--font-mono); font-size: .72rem; font-weight: 600; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: .05rem .4rem; }
+.otro p { color: var(--muted); font-size: .95rem; line-height: 1.55; }
+.otro .tags { margin-top: auto; }
+.otro-enlace { align-self: flex-start; font-weight: 600; font-size: .92rem; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.otro-enlace:hover { text-decoration-thickness: 2px; }
+.otro .otro-privado { font-size: .85rem; }
+/* Tarjetas: sombra suave al pasar el ratón (Motion las sube 3px; sin Motion lo hace el CSS) */
+@media (hover: hover) and (pointer: fine) {
+  .service, .cert, .otro, .step { transition: box-shadow .25s ease; }
+  .service:hover, .cert:hover, .otro:hover, .step:hover { box-shadow: var(--shadow-md); }
+}
+/* Las capturas de los casos se escalan dentro de su marco al entrar */
+.expediente > .shot .zoom, .expediente > .shot .galeria-item { overflow: hidden; }
+/* ===== Trayectoria (solo experiencia) y Para negocios ===== */
+.timeline-sola { max-width: 46rem; }
+.negocios-sub { font-size: 1.25rem; margin: 4rem 0 1.6rem; }
 .skills { background: var(--bg-alt); }
 .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
-.skills-grid h3 { font-size: 1.45rem; margin-bottom: 1.5rem; color: var(--text); }
+.skills-grid h3 { font-size: 1.15rem; margin-bottom: 1.5rem; color: var(--text); }
 .skill { margin-bottom: 1.3rem; }
 .skill-head { display: flex; justify-content: space-between; font-size: .95rem; margin-bottom: .45rem; }
 .skill-head span:last-child { color: var(--muted); font-size: .85rem; }
@@ -631,7 +646,7 @@ main > section + section::after {
 .bar i {
   display: block; height: 100%; width: var(--level);
   transform-origin: left;
-  background: linear-gradient(90deg, var(--accent), var(--gold));
+  background: var(--gold);
   border-radius: 999px;
 }
 /* Nivel de cada barra: data-level en el HTML (la CSP no permite atributos style) */
@@ -765,7 +780,7 @@ form .btn { justify-self: start; cursor: pointer; }
 }
 .noir-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.45); }
 .noir-head > div { flex: 1; min-width: 0; }
-.noir-name { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.1; }
+.noir-name { font-family: var(--font-body); font-weight: 700; font-size: 1.3rem; line-height: 1.1; }
 .noir-sub { font-size: .8rem; color: var(--muted); line-height: 1.35; }
 .noir-close { width: 34px; height: 34px; }
 .noir-close svg { width: 18px; height: 18px; }
@@ -970,9 +985,9 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
    transición de transform, porque frenaría cada cuadro de la animación. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   html:not(.motion) :is(.btn-primary, .btn-ghost, .wa-float, .noir-toggle) { transition-property: background, background-color, color, border-color, transform; }
-  html:not(.motion) :is(.shot, .service, .step) { transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+  html:not(.motion) :is(.shot, .service, .step, .cert, .otro) { transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .25s ease; }
   html:not(.motion) :is(.btn-primary, .btn-ghost, .wa-float, .noir-toggle):hover { transform: translateY(-2px); }
-  html:not(.motion) :is(.shot, .service, .step):hover { transform: translateY(-4px); }
+  html:not(.motion) :is(.shot, .service, .step, .cert, .otro):hover { transform: translateY(-3px); }
 }
 
 /* Tarjetas: al pasar el mouse aparece un borde dorado suave. Es una capa encima que solo cambia
@@ -1028,7 +1043,6 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .expediente,
   .expediente.flip { grid-template-columns: 1fr; grid-template-areas: "shot" "body" "ficha"; grid-template-rows: auto; }
   .contact .wrap { grid-template-columns: 1fr; gap: 3rem; }
-  .journey-grid { gap: 3rem; }
   .steps { grid-template-columns: repeat(2, 1fr); }
 }
 /* Menú móvil: los siete enlaces no caben por debajo de este ancho */
@@ -1045,9 +1059,18 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 }
 @media (max-width: 720px) {
   section { padding: 5rem 0; }
-  .testimonials-grid, .journey-grid, .steps, .certs-grid { grid-template-columns: 1fr; }
+  .steps, .certs-grid { grid-template-columns: 1fr; }
   /* Espacio al final para que el botón flotante no tape el pie */
-  footer { padding-bottom: 6rem; }
+  footer { padding-bottom: 5.5rem; }
+  /* Botones flotantes más pequeños y pegados a la esquina; al final nada del contenido queda debajo */
+  .float-group { right: .8rem; bottom: .8rem; gap: 8px; }
+  .wa-float { width: 46px; height: 46px; }
+  .wa-float svg { width: 22px; height: 22px; }
+  .noir-toggle { width: 34px; height: 34px; }
+  .noir-toggle svg { width: 20px; height: 20px; }
+  main { padding-bottom: 1rem; }
+  .otros-grid { grid-template-columns: 1fr; }
+  .arq-pasos li { grid-template-columns: 1fr; }
   .ficha dl > div { grid-template-columns: 1fr; gap: .3rem; }
   .caso { gap: 1.5rem; }
   .shot { aspect-ratio: auto; }  /* deja ver la nota "Captura próximamente" */

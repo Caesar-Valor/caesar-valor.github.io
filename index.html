@@ -27,12 +27,11 @@
     </a>
     <ul class="nav-links">
       <li><a href="#sobre-mi">Sobre mí</a></li>
-      <li><a href="#servicios">Servicios</a></li>
-      <li><a href="#proyectos">Proyectos</a></li>
-      <li><a href="#testimonios">Testimonios</a></li>
+      <li><a href="#proyectos">Casos</a></li>
       <li><a href="#trayectoria">Trayectoria</a></li>
       <li><a href="#titulos">Títulos</a></li>
       <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#para-negocios">Para negocios</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
     <button class="theme-btn" type="button" aria-label="Cambiar a modo noche">
@@ -51,30 +50,30 @@
   <div class="wrap">
     <div>
       <p class="prompt">&gt;_ desarrollador python<span class="cursor" aria-hidden="true"></span></p>
-      <h1>Construyo páginas web y sistemas a medida para negocios.</h1>
+      <h1>Desarrollador backend Python · sistemas para negocios reales</h1>
       <p class="lead">Desarrollo con Python y FastAPI, y cuido la seguridad de lo que construyo desde el primer día.</p>
       <div class="hero-actions">
-        <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
-        <a href="#contacto" class="btn btn-ghost">Contáctame</a>
-        <!-- Abre la vista previa del CV (.visor-cv, al final). Al cambiar el CV, sube ?v= aquí y en .visor-cv -->
-        <a href="cv/cesar-valenzuela-cv.pdf?v=2026-11-29d" class="btn btn-ghost cv-abrir">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
-          Ver CV
+        <a href="#proyectos" class="btn btn-primary">Ver casos</a>
+        <!-- Al cambiar el CV, sube ?v= aquí -->
+        <a href="cv/cesar-valenzuela-cv.pdf?v=2026-11-30" class="btn btn-ghost" download="CV_Cesar_Valenzuela_Desarrollador_Python.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Descargar CV
         </a>
       </div>
-      <p class="hero-facts"><span class="fact">4 proyectos reales</span> <span class="sep" aria-hidden="true">·</span> <span class="fact">Python y FastAPI</span> <span class="sep" aria-hidden="true">·</span> <span class="fact">Respuesta en menos de 24 horas</span></p>
+      <!-- «N casos reales» lo cuenta main.js (los expedientes con data-real); sin JavaScript no se muestra -->
+      <p class="hero-facts"><span class="fact" data-casos-reales hidden></span> <span class="sep" aria-hidden="true" data-casos-reales hidden>·</span> <span class="fact">Python y FastAPI</span> <span class="sep" aria-hidden="true">·</span> <span class="fact">Respuesta en menos de 24 horas</span></p>
     </div>
-    <!-- Capturas reales en marcos de laptop y celular dibujados con CSS -->
+    <!-- Capturas del panel del estudio (datos de prueba) en marcos de laptop y celular dibujados con CSS -->
     <div class="hero-work">
       <figure class="device-laptop">
         <div class="device-screen">
-          <img src="img/demo-forensicshield.webp" alt="ForensicShield Lite abierto en una laptop" width="1200" height="592" fetchpriority="high">
+          <img src="img/hero-panel.webp" alt="Panel administrativo del sistema de reservas, con datos de prueba, abierto en una laptop" width="1200" height="750" fetchpriority="high">
         </div>
         <div class="device-base" aria-hidden="true"></div>
       </figure>
       <figure class="device-phone">
         <div class="device-screen">
-          <img src="img/demo-cafeteria-movil.webp" alt="Menú digital de Amor y Café, cafetería de demostración, abierto en un celular" width="480" height="1039">
+          <img src="img/hero-panel-movil.webp" alt="El mismo panel en un celular: agenda de clases de la semana" width="480" height="1039">
         </div>
       </figure>
     </div>
@@ -85,7 +84,7 @@
 <section class="about" id="sobre-mi">
   <div class="wrap">
     <div class="photo">
-      <img src="img/cesar-440.webp" alt="César Valenzuela" width="440" height="440">
+      <img src="img/cesar-440.webp" alt="Cesar Valenzuela" width="440" height="440">
     </div>
     <div>
       <h2>Sobre mí</h2>
@@ -95,81 +94,14 @@
   </div>
 </section>
 
-<!-- ===== Servicios ===== -->
-<section id="servicios">
-  <div class="wrap">
-    <h2>Servicios</h2>
-    <p class="section-intro">Lo que puedo construir para tu negocio.</p>
-    <div class="services-grid">
-      <article class="service">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
-        <h3>Páginas web para negocios</h3>
-        <p>Sitios rápidos y adaptados a celular, con botón de WhatsApp para que tus clientes te escriban al momento.</p>
-      </article>
-      <article class="service">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h3v-3"/></svg>
-        <h3>Menús digitales</h3>
-        <p>Menú con código QR para restaurantes y cafeterías, fácil de actualizar y con pedidos por WhatsApp.</p>
-      </article>
-      <article class="service">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>
-        <h3>Sistemas y APIs a medida</h3>
-        <p>Paneles, APIs con FastAPI y bases de datos para automatizar los procesos internos de tu empresa.</p>
-      </article>
-      <article class="service">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-        <h3>Revisión básica de seguridad</h3>
-        <p>Reviso HTTPS, formularios, contraseñas y configuraciones comunes para que tu web no quede expuesta.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Cómo trabajo ===== -->
-<section class="process" id="como-trabajo">
-  <div class="wrap">
-    <h2>Cómo trabajo</h2>
-    <ol class="steps">
-      <li class="step">
-        <span class="step-num" aria-hidden="true">01</span>
-        <h3>Conversamos</h3>
-        <p>Entiendo tu negocio y lo que necesitas.</p>
-      </li>
-      <li class="step">
-        <span class="step-num" aria-hidden="true">02</span>
-        <h3>Te propongo</h3>
-        <p>Te muestro una propuesta clara, con tiempos y precio.</p>
-      </li>
-      <li class="step">
-        <span class="step-num" aria-hidden="true">03</span>
-        <h3>Construyo</h3>
-        <p>Desarrollo tu web y te enseño avances.</p>
-      </li>
-      <li class="step">
-        <span class="step-num" aria-hidden="true">04</span>
-        <h3>Te la entrego</h3>
-        <p>Publicada, funcionando y con una guía para usarla.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- ===== Proyectos (formato expediente) ===== -->
+<!-- ===== Casos (formato expediente) ===== -->
 <section class="projects" id="proyectos">
   <div class="wrap">
-    <h2>Proyectos</h2>
-    <p class="section-intro">Trabajos reales y demos. Las capturas usan datos de prueba.</p>
-    <!-- Filtros: cada expediente lleva sus tipos en data-cat. Sin JavaScript no se muestran y se ven todos -->
-    <div class="filtros" role="group" aria-label="Filtrar proyectos por tipo" hidden>
-      <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos <span class="filtro-n"></span></button>
-      <button type="button" class="filtro" data-filtro="web" aria-pressed="false">Páginas web <span class="filtro-n"></span></button>
-      <button type="button" class="filtro" data-filtro="sistemas" aria-pressed="false">Sistemas y APIs <span class="filtro-n"></span></button>
-      <button type="button" class="filtro" data-filtro="seguridad" aria-pressed="false">Seguridad <span class="filtro-n"></span></button>
-      <button type="button" class="filtro" data-filtro="personal" aria-pressed="false">Personales <span class="filtro-n"></span></button>
-    </div>
-    <p class="filtros-estado sr-only" aria-live="polite"></p>
+    <h2>Casos</h2>
+    <p class="section-intro">Tres casos reales, en profundidad. Las cifras salen contando en cada repositorio y las capturas usan datos de prueba.</p>
 
-    <article class="expediente" data-cat="sistemas">
+    <!-- data-real: cuenta en «N casos reales» de la portada (main.js) -->
+    <article class="expediente" data-real>
       <figure class="shot shot-img galeria" data-noir="Dieciséis lugares en la sala y ni uno repetido. Cada pago con su fecha y su forma: así da gusto llevar las cuentas.">
         <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
         <a class="zoom" href="img/panel-clases-1.webp" data-w="2160" data-h="1350"><img src="img/panel-clases-1.webp" alt="Agenda semanal del panel: clases por día con su ocupación y, al lado, el detalle de una clase con la sala de 16 lugares y la lista de alumnas" width="1200" height="750" loading="lazy"></a>
@@ -190,11 +122,29 @@
           </div>
           <div class="caso-bloque">
             <h4>La solución</h4>
-            <p>Reserva en línea con el lugar elegido en la sala y lista de espera, y un panel con acceso por rol (dueña, asistente e instructoras): agenda semanal, reservar o mover a una clienta sin cancelar, asistencia, membresías con renovación y lugares fijos, cobros pendientes (transferencias con comprobante y enlaces de pago con tarjeta), un registro de pagos con filtros y exportación a Excel, e ingresos por mes. Los recordatorios de clase salen solos por correo y WhatsApp, con límites de envío.</p>
+            <p>Reserva en línea con el lugar elegido en la sala y lista de espera, y un panel con acceso por rol para la agenda, las membresías, los cobros pendientes, el registro de pagos y los ingresos por mes. Los recordatorios de clase salen solos por correo y WhatsApp, con límites de envío.</p>
           </div>
+        </div>
+        <ul class="cifras" aria-label="El proyecto en cifras">
+          <li><span class="cifra-num">3</span> <span class="cifra-txt">roles</span></li>
+          <li><span class="cifra-num">92</span> <span class="cifra-txt">funciones del panel</span></li>
+          <li><span class="cifra-num">43</span> <span class="cifra-txt">migraciones</span></li>
+          <li><span class="cifra-num">271</span> <span class="cifra-txt">pruebas de base de datos</span></li>
+          <li><span class="cifra-num">453</span> <span class="cifra-txt">pruebas de interfaz en 3 tamaños</span></li>
+        </ul>
+        <figure class="arq">
+          <figcaption>Arquitectura</figcaption>
+          <ol class="arq-pasos" aria-label="Arquitectura de el sistema de reservas, de izquierda a derecha">
+            <li><b>Navegador</b><span>web de reservas y panel · HTML, CSS y JavaScript</span></li>
+            <li><b>API</b><span>funciones en PostgreSQL con permisos por rol · Supabase</span></li>
+            <li><b>Base de datos</b><span>PostgreSQL · respaldo antes de cada migración</span></li>
+            <li><b>Notificaciones</b><span>correo (Edge Function) y WhatsApp (Node.js)</span></li>
+          </ol>
+        </figure>
+        <div class="caso">
           <div class="caso-bloque">
-            <h4>Mi aporte</h4>
-            <p>Diseño y desarrollo completo. La lógica vive en funciones de PostgreSQL con permisos por rol (la web nunca lee las tablas directamente), con verificación en dos pasos, migraciones con respaldo previo y pruebas automáticas de la base de datos y de la interfaz en tres tamaños de pantalla.</p>
+            <h4>Lo que aprendí</h4>
+            <p>Poner las reglas del negocio en la base de datos, con permisos por rol, hace que ningún error de la web pueda saltárselas. Y en producción, cada cambio empieza por un respaldo y termina con pruebas sobre datos reales de prueba.</p>
           </div>
         </div>
         <div class="project-links">
@@ -209,14 +159,16 @@
       <aside class="ficha" aria-label="Ficha técnica: Sistema de reservas y panel administrativo para un estudio de barre y pilates">
         <p class="ficha-title">Ficha técnica</p>
         <dl>
-          <div><dt>Tecnologías</dt><dd><ul class="tags"><li>JavaScript</li><li>PostgreSQL</li><li>Supabase</li><li>Node.js</li><li>Playwright</li></ul></dd></div>
-          <div><dt>Estado</dt><dd>En uso en el estudio</dd></div>
-          <div><dt>Mi rol</dt><dd>Diseño y desarrollo completo</dd></div>
+          <div><dt>Rol</dt><dd>Diseño y desarrollo completo (freelance)</dd></div>
+          <div><dt>Duración</dt><dd>oct 2026 – actualidad · en uso</dd></div>
+          <div><dt>Stack</dt><dd><ul class="tags"><li>JavaScript</li><li>PostgreSQL</li><li>PL/pgSQL</li><li>Supabase</li><li>Node.js</li><li>Playwright</li></ul></dd></div>
+          <div><dt>Código</dt><dd>Privado · proyecto de cliente</dd></div>
         </dl>
       </aside>
     </article>
 
-    <article class="expediente flip" data-cat="sistemas">
+    <!-- data-real: cuenta en «N casos reales» de la portada (main.js) -->
+    <article class="expediente flip" data-real>
       <figure class="shot shot-img galeria" data-noir="Cada rol entra con su PIN y solo ve lo suyo. Hasta la caja se cuadra a ciegas: aquí nadie hace trampas.">
         <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
         <a class="zoom" href="img/demo-cobro-cuenta.webp" data-w="1200" data-h="806"><img src="img/demo-cobro-cuenta.webp" alt="Cuenta de una mesa en el sistema de cobro: platos con notas, estado de cada uno, ITBIS, propina legal y total" width="1200" height="806" loading="lazy"></a>
@@ -227,7 +179,7 @@
       </figure>
       <div class="expediente-body">
         <p class="expediente-num">Expediente 02 · Caso real</p>
-        <h3>Sistema de cobro para restaurante</h3>
+        <h3>Sistema de cobro (POS) para restaurante</h3>
         <div class="caso">
           <div class="caso-bloque">
             <h4>El problema</h4>
@@ -235,11 +187,29 @@
           </div>
           <div class="caso-bloque">
             <h4>La solución</h4>
-            <p>Un sistema de punto de venta con plano de mesas, comandas que llegan a la pantalla de cocina y bar, cuentas que se dividen por plato, por persona o en partes iguales, y cobro en efectivo, tarjeta, transferencia o mixto con ITBIS y propina legal. Incluye cuadre de caja a ciegas con aprobación del supervisor, ventas a crédito, registro de horas del personal y reportes de ventas que se exportan a Excel.</p>
+            <p>Un punto de venta con plano de mesas, comandas que llegan a las pantallas de cocina y bar, cuentas divididas y cobro en efectivo, tarjeta, transferencia o mixto con ITBIS y propina legal. Cada rol entra con su PIN y solo ve lo suyo; el panel de administración pide verificación en dos pasos.</p>
           </div>
+        </div>
+        <ul class="cifras" aria-label="El proyecto en cifras">
+          <li><span class="cifra-num">8</span> <span class="cifra-txt">roles</span></li>
+          <li><span class="cifra-num">202</span> <span class="cifra-txt">endpoints</span></li>
+          <li><span class="cifra-num">21</span> <span class="cifra-txt">módulos de la API</span></li>
+          <li><span class="cifra-num">35</span> <span class="cifra-txt">migraciones</span></li>
+          <li><span class="cifra-num">943</span> <span class="cifra-txt">pruebas automáticas</span></li>
+        </ul>
+        <figure class="arq">
+          <figcaption>Arquitectura</figcaption>
+          <ol class="arq-pasos" aria-label="Arquitectura de el sistema de cobro, de izquierda a derecha">
+            <li><b>Tablets y PC</b><span>punto de venta y panel · React y TypeScript</span></li>
+            <li><b>Proxy</b><span>Caddy · HTTPS</span></li>
+            <li><b>API</b><span>FastAPI · PIN, roles y verificación en dos pasos</span></li>
+            <li><b>Base de datos</b><span>PostgreSQL · respaldos cifrados</span></li>
+          </ol>
+        </figure>
+        <div class="caso">
           <div class="caso-bloque">
-            <h4>Mi aporte</h4>
-            <p>Desarrollo completo. Cada rol (camarero, cajero, supervisor, cocina y administrador) entra con su PIN y solo ve lo que le corresponde, y el panel de administración pide verificación en dos pasos.</p>
+            <h4>Lo que aprendí</h4>
+            <p>Diseñar los permisos por rol desde el primer día evita parches después. Y en un negocio real, un piloto en paralelo con el método de siempre da confianza para hacer el cambio.</p>
           </div>
         </div>
         <div class="project-links">
@@ -251,141 +221,19 @@
           <p class="codigo-privado">Código privado · proyecto de cliente</p>
         </div>
       </div>
-      <aside class="ficha" aria-label="Ficha técnica: Sistema de cobro para restaurante">
+      <aside class="ficha" aria-label="Ficha técnica: Sistema de cobro (POS) para restaurante">
         <p class="ficha-title">Ficha técnica</p>
         <dl>
-          <div><dt>Tecnologías</dt><dd><ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Punto de venta</li></ul></dd></div>
-          <div><dt>Estado</dt><dd>Piloto en el local</dd></div>
-          <div><dt>Mi rol</dt><dd>Desarrollo completo</dd></div>
+          <div><dt>Rol</dt><dd>Desarrollo completo (freelance)</dd></div>
+          <div><dt>Duración</dt><dd>oct 2026 · piloto en el local</dd></div>
+          <div><dt>Stack</dt><dd><ul class="tags"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Docker</li></ul></dd></div>
+          <div><dt>Código</dt><dd>Privado · proyecto de cliente</dd></div>
         </dl>
       </aside>
     </article>
 
-    <article class="expediente" data-cat="web">
-      <figure class="shot shot-img galeria" data-noir="Adiós a los pedidos dictados por audio: el cliente arma el suyo y lo envía completo con un toque.">
-        <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-        <a class="zoom" href="img/demo-cafeteria.webp" data-w="1200" data-h="526"><img src="img/demo-cafeteria.webp" alt="Captura de la web de Amor y Café, cafetería de demostración" width="1200" height="526" loading="lazy"></a>
-      </figure>
-      <div class="expediente-body">
-        <p class="expediente-num">Expediente 03</p>
-        <h3>Web y menú digital para cafetería</h3>
-        <div class="caso">
-          <div class="caso-bloque">
-            <h4>El problema</h4>
-            <p>Una panadería y cafetería local no tenía página web. Su menú estaba en un PDF y los clientes hacían sus pedidos por WhatsApp dictándolos o enviando audios, lo que causaba errores y hacía perder tiempo.</p>
-          </div>
-          <div class="caso-bloque">
-            <h4>La solución</h4>
-            <p>Una web cálida que cuenta la historia del negocio, con un menú interactivo con buscador donde el cliente arma su pedido y lo envía completo por WhatsApp con un solo toque, sin dictar nada. Incluye horario, ubicación con enlace a Google Maps y botón para llamar.</p>
-          </div>
-          <div class="caso-bloque">
-            <h4>Mi aporte</h4>
-            <p>Diseño y desarrollo completo, pensado primero para celular.</p>
-          </div>
-        </div>
-        <div class="project-links">
-          <a href="demo/cafeteria.html" class="btn btn-primary" target="_blank" rel="noopener">Ver demo</a>
-          <!-- Repositorio privado: main.js muestra el botón y, al pulsarlo, el aviso de Noir; sin JavaScript queda la etiqueta -->
-          <button type="button" class="btn btn-ghost repo-privado" data-repo="cafeteria" data-dueno="cliente" hidden>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            Ver código en GitHub
-          </button>
-          <p class="codigo-privado">Código privado · proyecto de cliente</p>
-        </div>
-      </div>
-      <aside class="ficha" aria-label="Ficha técnica: Web y menú digital para cafetería">
-        <p class="ficha-title">Ficha técnica</p>
-        <dl>
-          <div><dt>Tecnologías</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>WhatsApp</li></ul></dd></div>
-          <div><dt>Estado</dt><dd>Demo</dd></div>
-          <div><dt>Mi rol</dt><dd>Diseño y desarrollo completo</dd></div>
-        </dl>
-      </aside>
-    </article>
-
-    <article class="expediente flip" data-cat="seguridad">
-      <figure class="shot shot-img galeria" data-noir="Puertos abiertos, enlaces sospechosos y un informe en PDF. Husmear es mi especialidad; la de esta herramienta, también.">
-        <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-        <a class="zoom" href="img/demo-forensicshield.webp" data-w="1200" data-h="592"><img src="img/demo-forensicshield.webp" alt="Captura de ForensicShield Lite" width="1200" height="592" loading="lazy"></a>
-      </figure>
-      <div class="expediente-body">
-        <p class="expediente-num">Expediente 04</p>
-        <h3>ForensicShield Lite</h3>
-        <div class="caso">
-          <div class="caso-bloque">
-            <h4>El problema</h4>
-            <p>Las pequeñas y medianas empresas dominicanas rara vez pueden pagar herramientas comerciales de auditoría de seguridad, y muchas no saben qué tan expuestos están sus sistemas.</p>
-          </div>
-          <div class="caso-bloque">
-            <h4>La solución</h4>
-            <p>Una plataforma modular de código abierto que reúne en una sola interfaz un escáner de puertos (detecta puertos abiertos, servicios y versiones de software), un analizador de amenazas que revisa URLs, posibles enlaces de phishing y archivos sospechosos mediante VirusTotal, y un generador de reportes en PDF con marca de tiempo.</p>
-          </div>
-          <div class="caso-bloque">
-            <h4>Mi aporte</h4>
-            <p>Desarrollo completo como proyecto final de carrera en el ITESPF (2026).</p>
-          </div>
-        </div>
-        <div class="project-links">
-          <a href="https://caesar-valor.github.io/forensicshield-lite/" class="btn btn-primary" target="_blank" rel="noopener">Ver demo</a>
-          <a href="https://github.com/Caesar-Valor/forensicshield-lite" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            Ver código en GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span>
-          </a>
-        </div>
-      </div>
-      <aside class="ficha" aria-label="Ficha técnica: ForensicShield Lite">
-        <p class="ficha-title">Ficha técnica</p>
-        <dl>
-          <div><dt>Tecnologías</dt><dd><ul class="tags"><li>Ciberseguridad</li><li>Análisis forense</li></ul></dd></div>
-          <div><dt>Estado</dt><dd>Open source</dd></div>
-          <div><dt>Mi rol</dt><dd>Desarrollo completo (proyecto final de carrera)</dd></div>
-        </dl>
-      </aside>
-    </article>
-
-    <article class="expediente" data-cat="sistemas">
-      <figure class="shot shot-img galeria" data-noir="Quien no trae su token, no pasa. Me recuerda a cierta puerta que yo vigilo.">
-        <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-        <a class="zoom" href="img/demo-evs.webp" data-w="1200" data-h="459"><img src="img/demo-evs.webp" alt="Captura de la API de comprobantes electrónicos con datos de prueba" width="1200" height="459" loading="lazy"></a>
-      </figure>
-      <div class="expediente-body">
-        <p class="expediente-num">Expediente 05</p>
-        <h3>API de comprobantes electrónicos</h3>
-        <div class="caso">
-          <div class="caso-bloque">
-            <h4>El problema</h4>
-            <p>La empresa necesitaba gestionar sus comprobantes electrónicos de forma centralizada y con acceso controlado.</p>
-          </div>
-          <div class="caso-bloque">
-            <h4>La solución</h4>
-            <p>Una API REST con autenticación por tokens JWT y una base de datos estructurada con migraciones, preparada para conectarse al sistema de la empresa.</p>
-          </div>
-          <div class="caso-bloque">
-            <h4>Mi aporte</h4>
-            <p>Desarrollo del backend completo (fases 1 y 2). El frontend está en desarrollo.</p>
-          </div>
-        </div>
-        <div class="project-links">
-          <!-- Repositorio privado: main.js muestra el botón y, al pulsarlo, el aviso de Noir; sin JavaScript queda la etiqueta -->
-          <button type="button" class="btn btn-ghost repo-privado" data-repo="comprobantes" data-dueno="cliente" hidden>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            Ver código en GitHub
-          </button>
-          <p class="codigo-privado">Código privado · proyecto de cliente</p>
-        </div>
-      </div>
-      <aside class="ficha" aria-label="Ficha técnica: API de comprobantes electrónicos">
-        <p class="ficha-title">Ficha técnica</p>
-        <dl>
-          <div><dt>Tecnologías</dt><dd><ul class="tags"><li>Node.js</li><li>Express</li><li>Knex</li><li>JWT</li></ul></dd></div>
-          <div><dt>Estado</dt><dd>Backend completo · frontend en desarrollo</dd></div>
-          <div><dt>Mi rol</dt><dd>Desarrollador freelance</dd></div>
-        </dl>
-      </aside>
-    </article>
-
-    <article class="expediente flip" data-cat="sistemas">
-      <!-- Galería: sin JavaScript cada miniatura abre la imagen; con JavaScript se amplía en el visor (main.js) -->
+    <!-- data-real: cuenta en «N casos reales» de la portada (main.js) -->
+    <article class="expediente" data-real>
       <figure class="shot shot-img galeria" data-noir="Varios negocios en la misma plataforma y ninguno puede asomarse a los datos del otro. Discreción, mi virtud favorita.">
         <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
         <ul class="galeria-lista">
@@ -397,8 +245,8 @@
         <figcaption class="galeria-nota">Pantallas que desarrollé. Logo y correo de prueba difuminados.</figcaption>
       </figure>
       <div class="expediente-body">
-        <p class="expediente-num">Expediente 06</p>
-        <h3>Sistema de gestión de turnos</h3>
+        <p class="expediente-num">Expediente 03 · Caso real</p>
+        <h3>Pasantía en ProneSoft: sistema de turnos multinegocio</h3>
         <div class="caso">
           <div class="caso-bloque">
             <h4>El problema</h4>
@@ -406,165 +254,30 @@
           </div>
           <div class="caso-bloque">
             <h4>La solución</h4>
-            <p>Una plataforma en la nube donde varios negocios gestionan su atención de forma independiente: sucursales, departamentos, servicios, filas, puestos de atención y usuarios, cada uno con sus propios datos y sin acceso a los de los demás.</p>
-          </div>
-          <div class="caso-bloque">
-            <h4>Mi aporte</h4>
-            <p>Trabajo en equipo, con revisión de código en cada pull request.</p>
-            <p><strong>Backend:</strong> el módulo de identidad y la estructura multiempresa. Registro e inicio de sesión con contraseñas cifradas con bcrypt y tokens JWT, el middleware de autenticación y 40 endpoints para negocios, sucursales, departamentos, servicios, filas, puestos de atención y usuarios, con validación para que cada negocio solo acceda a sus datos. Tras la revisión del equipo migré el acceso a datos a Prisma 7 y añadí un límite de intentos por IP en el registro, el inicio de sesión y la recuperación de contraseña, contra ataques de fuerza bruta.</p>
-            <p><strong>Frontend:</strong> las pantallas de registro (con validación e indicador de fuerza de la contraseña), de contraseña olvidada y de restablecer contraseña, su conexión con la API y el ajuste del registro al diseño aprobado.</p>
+            <p>Una plataforma en la nube donde varios negocios gestionan su atención por separado: sucursales, departamentos, servicios, filas y puestos, cada uno con sus propios datos. Yo hice el módulo de identidad y la estructura multiempresa (bcrypt, JWT y límite de intentos) y las pantallas de registro y recuperación de contraseña.</p>
           </div>
         </div>
-        <div class="project-links">
-          <!-- Repositorio privado: main.js muestra el botón y, al pulsarlo, el aviso de Noir; sin JavaScript queda la etiqueta -->
-          <button type="button" class="btn btn-ghost repo-privado" data-repo="turnos" data-dueno="empresa" hidden>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            Ver código en GitHub
-          </button>
-          <p class="codigo-privado">Código privado · empresa</p>
-        </div>
-      </div>
-      <aside class="ficha" aria-label="Ficha técnica: Sistema de gestión de turnos">
-        <p class="ficha-title">Ficha técnica</p>
-        <dl>
-          <div><dt>Tecnologías</dt><dd><ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Express</li><li>Prisma</li><li>PostgreSQL</li><li>Zod</li><li>Multi-tenant</li></ul></dd></div>
-          <div><dt>Estado</dt><dd>Pasantía</dd></div>
-          <div><dt>Mi rol</dt><dd>Desarrollador backend y frontend (pasantía)</dd></div>
-        </dl>
-      </aside>
-    </article>
-
-    <article class="expediente" data-cat="web personal">
-      <figure class="shot shot-img galeria" data-noir="Cinco puertas, una por cada noche de octubre. Confieso que la de los murciélagos es mi favorita.">
-        <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-        <a class="zoom" href="img/demo-cartelera.webp" data-w="1200" data-h="750"><img src="img/demo-cartelera.webp" alt="Portada de la Cartelera misteriosa: cinco puertas en arco, una por cada noche de octubre" width="1200" height="750" loading="lazy"></a>
-      </figure>
-      <div class="expediente-body">
-        <p class="expediente-num">Expediente 07 · Personal</p>
-        <h3>Cartelera misteriosa: noches de octubre</h3>
-        <div class="caso">
-          <div class="caso-bloque">
-            <h4>La idea</h4>
-            <p>Anunciar el plan de cinco noches de películas de octubre con una página que se descubre poco a poco, en lugar de un simple mensaje.</p>
-          </div>
-          <div class="caso-bloque">
-            <h4>La solución</h4>
-            <p>Cada noche es una puerta que se abre con un giro en 3D y revela una adivinanza sobre la película. Cada puerta tiene su propio efecto (murciélagos, gotas carmesí, chispas de luz), con brasas que flotan en el fondo y música que se puede silenciar. Cada semana se abre una noche nueva, y con la opción de reducir movimiento las animaciones se apagan.</p>
-          </div>
-          <div class="caso-bloque">
-            <h4>Mi aporte</h4>
-            <p>Diseño y desarrollo completo, sin frameworks ni compilación.</p>
-          </div>
-        </div>
-        <div class="project-links">
-          <a href="https://caesar-valor.github.io/cartelera/" class="btn btn-primary" target="_blank" rel="noopener">Ver demo</a>
-          <a href="https://github.com/Caesar-Valor/cartelera" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            Ver código en GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span>
-          </a>
-        </div>
-      </div>
-      <aside class="ficha" aria-label="Ficha técnica: Cartelera misteriosa">
-        <p class="ficha-title">Ficha técnica</p>
-        <dl>
-          <div><dt>Tecnologías</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Canvas</li><li>Web Animations API</li></ul></dd></div>
-          <div><dt>Estado</dt><dd>En curso (octubre de 2026)</dd></div>
-          <div><dt>Mi rol</dt><dd>Proyecto personal</dd></div>
-        </dl>
-      </aside>
-    </article>
-
-    <!-- App Android del curso de Programación Mobile (repo público aula-mobile) -->
-    <article class="expediente flip is-last" data-cat="sistemas">
-      <figure class="shot shot-img galeria galeria-movil" data-noir="Notas y asistencia en el bolsillo, con la sesión guardada bajo llave. Aprobado.">
-        <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-        <ul class="galeria-lista">
-          <li><a class="galeria-item" href="img/aula-mobile-01.webp" data-w="710" data-h="1450"><img src="img/aula-mobile-01-mini.webp" alt="Inicio de sesión de Aula Mobile: código de matrícula, contraseña y botón Entrar al aula" width="300" height="613" loading="lazy"></a></li>
-          <li><a class="galeria-item" href="img/aula-mobile-02.webp" data-w="710" data-h="1450"><img src="img/aula-mobile-02-mini.webp" alt="Pantalla Mi perfil con el nombre del estudiante, botón Cerrar sesión y las pestañas Boleta, Asistencia y Perfil" width="300" height="613" loading="lazy"></a></li>
+        <ul class="cifras" aria-label="El proyecto en cifras">
+          <li><span class="cifra-num">8</span> <span class="cifra-txt">módulos</span></li>
+          <li><span class="cifra-num">37</span> <span class="cifra-txt">endpoints (todo el equipo)</span></li>
+          <li><span class="cifra-num">4</span> <span class="cifra-txt">meses</span></li>
         </ul>
-        <figcaption class="galeria-nota">Capturas desde un Android real. Matrícula difuminada.</figcaption>
-      </figure>
-      <div class="expediente-body">
-        <p class="expediente-num">Expediente 08</p>
-        <h3>App Android para consultar notas y asistencia</h3>
+        <figure class="arq">
+          <figcaption>Arquitectura</figcaption>
+          <ol class="arq-pasos" aria-label="Arquitectura de el sistema de turnos, de izquierda a derecha">
+            <li><b>Navegador</b><span>Next.js y TypeScript</span></li>
+            <li><b>API</b><span>Express · JWT, Zod y límite de intentos</span></li>
+            <li><b>ORM</b><span>Prisma</span></li>
+            <li><b>Base de datos</b><span>PostgreSQL · datos separados por negocio</span></li>
+          </ol>
+        </figure>
         <div class="caso">
           <div class="caso-bloque">
-            <h4>El reto</h4>
-            <p>Crear, como proyecto final de Programación Mobile en el ITESPF, una app Android nativa para la plataforma Aula que trabajara con su API real y no con datos de ejemplo.</p>
-          </div>
-          <div class="caso-bloque">
-            <h4>La solución</h4>
-            <p>El estudiante entra con su matrícula y consulta su boleta de calificaciones, su asistencia y su perfil. La boleta muestra promedios por sección (prácticas y tareas, exámenes y participaciones) calculados solo con los datos que entrega la API, en lugar de inventar una nota final que no coincidiría con la oficial. Si la sesión expira, la app vuelve al inicio de sesión con un aviso, y se puede cerrar sesión incluso sin conexión.</p>
-          </div>
-          <div class="caso-bloque">
-            <h4>Mi aporte</h4>
-            <p>Desarrollo completo con arquitectura MVVM por capas y pruebas unitarias. El token de sesión se guarda cifrado con AES-GCM mediante el Android Keystore, y los registros de depuración ocultan el token y la contraseña.</p>
+            <h4>Lo que aprendí</h4>
+            <p>La revisión de código en cada pull request me hizo mejor: por ella migré el acceso a datos a Prisma 7 y añadí el límite de intentos contra fuerza bruta.</p>
           </div>
         </div>
-        <div class="project-links">
-          <a href="https://github.com/Caesar-Valor/aula-mobile" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            Ver código en GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span>
-          </a>
-        </div>
-      </div>
-      <aside class="ficha" aria-label="Ficha técnica: App Android para consultar notas y asistencia">
-        <p class="ficha-title">Ficha técnica</p>
-        <dl>
-          <div><dt>Tecnologías</dt><dd><ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Retrofit</li><li>MVVM</li><li>Android Keystore</li></ul></dd></div>
-          <div><dt>Estado</dt><dd>Proyecto final de curso</dd></div>
-          <div><dt>Mi rol</dt><dd>Desarrollo completo</dd></div>
-        </dl>
-      </aside>
-    </article>
-
-    <!-- Expediente 08 (invitación) oculto por ahora; para mostrarlo, quita este comentario y pasa is-last del 07 a este.
-    <article class="expediente flip is-last" data-cat="web personal">
-      <figure class="shot shot-img">
-        <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-        <img src="img/demo-invitacion.webp" alt="Inicio de la invitación: una piñata frente a un telón rojo y el aviso «Dale 3 toques a la piñata»" width="1200" height="750" loading="lazy">
-      </figure>
-      <div class="expediente-body">
-        <p class="expediente-num">Expediente 08 · Personal</p>
-        <h3>Invitación digital animada para una fiesta sorpresa</h3>
-        <div class="caso">
-          <div class="caso-bloque">
-            <h4>La idea</h4>
-            <p>Una invitación que se comparte por enlace y que, al abrirla, se sienta como parte de la fiesta.</p>
-          </div>
-          <div class="caso-bloque">
-            <h4>La solución</h4>
-            <p>Antes de ver la tarjeta, el invitado rompe una piñata con tres toques y se abre el telón. Tiene cuenta regresiva hasta la fiesta, música con botón de pausa, confeti, un mapa con botones para Google Maps y Waze, y la confirmación de asistencia abre WhatsApp con el mensaje ya escrito.</p>
-          </div>
-          <div class="caso-bloque">
-            <h4>Mi aporte</h4>
-            <p>Diseño y desarrollo completo en una sola página, sin instalación ni dependencias.</p>
-          </div>
-        </div>
-      </div>
-      <aside class="ficha" aria-label="Ficha técnica: Invitación digital animada">
-        <p class="ficha-title">Ficha técnica</p>
-        <dl>
-          <div><dt>Tecnologías</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>WhatsApp</li></ul></dd></div>
-          <div><dt>Estado</dt><dd>Publicada</dd></div>
-          <div><dt>Mi rol</dt><dd>Proyecto personal</dd></div>
-        </dl>
-        <p class="ficha-nota">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-          Sin enlace público: tiene datos privados del evento
-        </p>
-      </aside>
-    </article>
-    -->
-  </div>
-</section>
-
-<!-- ===== Testimonios ===== -->
-<section class="testimonials" id="testimonios">
-  <div class="wrap">
-    <h2>Testimonios</h2>
-    <div class="testimonials-grid">
-      <figure class="testimonio">
+        <figure class="testimonio testimonio-caso">
         <blockquote>
           <p>Durante su pasantía en ProneSoft SRL, César demostró un buen desempeño y una sólida capacidad para resolver problemas. Se destacó por sus conocimientos técnicos, su disposición para trabajar en equipo y el respeto con el que recibió las orientaciones. En sus proyectos ha trabajado con tecnologías como Next.js y NestJS, aplicando sus conocimientos para desarrollar soluciones de software.</p>
         </blockquote>
@@ -576,46 +289,76 @@
           </span>
         </figcaption>
       </figure>
+        <div class="project-links">
+          <!-- Repositorio privado: main.js muestra el botón y, al pulsarlo, el aviso de Noir; sin JavaScript queda la etiqueta -->
+          <button type="button" class="btn btn-ghost repo-privado" data-repo="turnos" data-dueno="empresa" hidden>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            Ver código en GitHub
+          </button>
+          <p class="codigo-privado">Código privado · empresa</p>
+        </div>
+      </div>
+      <aside class="ficha" aria-label="Ficha técnica: Pasantía en ProneSoft: sistema de turnos multinegocio">
+        <p class="ficha-title">Ficha técnica</p>
+        <dl>
+          <div><dt>Rol</dt><dd>Backend y frontend (pasantía, en equipo)</dd></div>
+          <div><dt>Duración</dt><dd>abr – jul 2026</dd></div>
+          <div><dt>Stack</dt><dd><ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Express</li><li>Prisma</li><li>PostgreSQL</li><li>Zod</li></ul></dd></div>
+          <div><dt>Código</dt><dd>Privado · empresa</dd></div>
+        </dl>
+      </aside>
+    </article>
+
+    <h3 class="otros-titulo">Otros proyectos</h3>
+    <div class="otros-grid">
+      <article class="otro">
+        <h4>ForensicShield Lite</h4>
+        <p>Auditoría de seguridad para pymes: escaneo de puertos, revisión de URLs y archivos con VirusTotal y reportes PDF. Proyecto final de carrera, de código abierto.</p>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>JWT</li></ul>
+        <a class="otro-enlace" href="https://github.com/Caesar-Valor/forensicshield-lite" target="_blank" rel="noopener noreferrer">Ver código<span class="sr-only"> de ForensicShield Lite (se abre en una pestaña nueva)</span></a>
+      </article>
+      <article class="otro">
+        <h4>API de comprobantes electrónicos</h4>
+        <p>API REST con autenticación JWT y migraciones para gestionar los comprobantes de una empresa, como freelance.</p>
+        <ul class="tags"><li>Node.js</li><li>Express</li><li>Knex</li><li>JWT</li></ul>
+        <p class="otro-privado">Código privado · cliente</p>
+      </article>
+      <article class="otro">
+        <h4>Aula Mobile <span class="otro-nota">98/100</span></h4>
+        <p>App Android nativa que consume una API real: notas, asistencia y sesión guardada con cifrado AES-GCM.</p>
+        <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Retrofit</li><li>MVVM</li></ul>
+        <a class="otro-enlace" href="https://github.com/Caesar-Valor/aula-mobile" target="_blank" rel="noopener noreferrer">Ver código<span class="sr-only"> de Aula Mobile (se abre en una pestaña nueva)</span></a>
+      </article>
+      <article class="otro">
+        <h4>Web y menú digital para cafetería</h4>
+        <p>Demo de una cafetería ficticia: menú con buscador y pedido completo por WhatsApp.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <a class="otro-enlace" href="demo/cafeteria.html" target="_blank" rel="noopener">Ver demo<span class="sr-only"> de la cafetería (se abre en una pestaña nueva)</span></a>
+      </article>
     </div>
   </div>
 </section>
+
 
 <!-- ===== Trayectoria ===== -->
 <section class="journey" id="trayectoria">
   <div class="wrap">
     <h2>Trayectoria</h2>
-    <div class="journey-grid">
-      <div>
-        <h3>Experiencia</h3>
-        <ol class="timeline">
-          <li>
-            <h4>Desarrollador (pasantía)</h4>
-            <p>sistema de gestión de turnos multi-negocio</p>
-          </li>
-          <li>
-            <h4>Desarrollador freelance</h4>
-            <p>API de comprobantes electrónicos</p>
-          </li>
-        </ol>
-      </div>
-      <div>
-        <h3>Formación</h3>
-        <ol class="timeline">
-          <li>
-            <h4>Técnico Superior en Programación Computacional · Summa Cum Laude</h4>
-            <p>ITESPF · graduado en noviembre de 2026</p>
-          </li>
-          <li>
-            <h4>CS50's Introduction to Programming with Python</h4>
-            <p>Harvard (en curso)</p>
-          </li>
-        </ol>
-      </div>
-    </div>
+    <ol class="timeline timeline-sola">
+      <li>
+        <p class="timeline-date">ago 2026 – actualidad</p>
+        <h4>Desarrollador freelance</h4>
+        <p>Sistema de reservas y panel administrativo para un estudio boutique de barre y pilates · sistema de cobro (POS) para un restaurante · API de comprobantes electrónicos.</p>
+      </li>
+      <li>
+        <p class="timeline-date">abr 2026 – jul 2026</p>
+        <h4>Desarrollador full stack (pasantía) · ProneSoft SRL</h4>
+        <p>Sistema de turnos multinegocio, en equipo y con revisión de código en cada pull request.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
-<!-- ===== Habilidades ===== -->
 <!-- ===== Títulos y certificados ===== -->
 <section class="certs" id="titulos">
   <div class="wrap">
@@ -639,6 +382,7 @@
   </div>
 </section>
 
+<!-- ===== Habilidades ===== -->
 <section class="skills" id="habilidades">
   <div class="wrap">
     <h2>Habilidades</h2>
@@ -667,6 +411,60 @@
   </div>
 </section>
 
+<!-- ===== Para negocios: servicios y forma de trabajo ===== -->
+<section class="negocios" id="para-negocios">
+  <div class="wrap">
+    <h2>Para negocios</h2>
+    <p class="section-intro">Lo que puedo construir para tu negocio.</p>
+    <div class="services-grid">
+      <article class="service">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+        <h3>Páginas web para negocios</h3>
+        <p>Sitios rápidos y adaptados a celular, con botón de WhatsApp para que tus clientes te escriban al momento.</p>
+      </article>
+      <article class="service">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h3v-3"/></svg>
+        <h3>Menús digitales</h3>
+        <p>Menú con código QR para restaurantes y cafeterías, fácil de actualizar y con pedidos por WhatsApp.</p>
+      </article>
+      <article class="service">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>
+        <h3>Sistemas y APIs a medida</h3>
+        <p>Paneles, APIs con FastAPI y bases de datos para automatizar los procesos internos de tu empresa.</p>
+      </article>
+      <article class="service">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3>Revisión básica de seguridad</h3>
+        <p>Reviso HTTPS, formularios, contraseñas y configuraciones comunes para que tu web no quede expuesta.</p>
+      </article>
+    </div>
+
+    <h3 class="negocios-sub">Cómo trabajo</h3>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num" aria-hidden="true">01</span>
+        <h4>Conversamos</h4>
+        <p>Entiendo tu negocio y lo que necesitas.</p>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">02</span>
+        <h4>Te propongo</h4>
+        <p>Te muestro una propuesta clara, con tiempos y precio.</p>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">03</span>
+        <h4>Construyo</h4>
+        <p>Desarrollo tu web y te enseño avances.</p>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">04</span>
+        <h4>Te la entrego</h4>
+        <p>Publicada, funcionando y con una guía para usarla.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
 <!-- ===== Contacto ===== -->
 <section class="contact" id="contacto">
   <div class="wrap">
@@ -684,9 +482,10 @@
         </a>
       </div>
       <div class="socials">
-        <a href="#" target="_blank" rel="noopener">Workana</a>
+        <!-- Workana: oculto hasta tener el enlace del perfil público -->
+        <a href="#" target="_blank" rel="noopener" hidden>Workana</a>
         <a href="https://www.upwork.com/freelancers/~01ec92d4ea13d54905" target="_blank" rel="noopener">Upwork</a>
-        <a href="https://www.linkedin.com/in/cesar-valenzuela-611059321" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/cesarvalenzuela-dev" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/Caesar-Valor" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
@@ -799,31 +598,6 @@
       <p class="visor-noir-globo"><span class="visor-noir-quien">Noir</span> <span class="visor-noir-texto"></span></p>
     </div>
     <p id="visor-texto" class="visor-texto"></p>
-  </div>
-</dialog>
-
-<!-- Vista previa del CV: lo abre main.js desde el botón "Ver CV". La CSP no deja incrustar el PDF, así que se muestra
-     una imagen de la página. Al actualizar el CV: regenera img/cv-vista-previa.webp, el tamaño en KB y sube ?v=2026-11-29d
-     aquí y en el botón del inicio, para que nadie vea una copia vieja guardada en caché -->
-<dialog class="visor visor-cv" aria-labelledby="cv-titulo">
-  <div class="visor-barra">
-    <h2 id="cv-titulo" class="visor-cv-titulo">Currículum</h2>
-    <button type="button" class="visor-btn visor-cerrar" aria-label="Cerrar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-  </div>
-  <div class="visor-imagen">
-    <img class="visor-img" src="img/cv-vista-previa.webp?v=2026-11-29d" alt="Vista previa del currículum de Cesar Valenzuela, desarrollador Python" width="1240" height="1755">
-  </div>
-  <div class="visor-info">
-    <p class="visor-texto">PDF · 2 páginas (CV y título) · 368 KB</p>
-    <div class="visor-cv-acciones">
-      <a href="cv/cesar-valenzuela-cv.pdf?v=2026-11-29d" class="btn btn-primary" download="CV_Cesar_Valenzuela_Desarrollador_Python.pdf">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-        Descargar PDF
-      </a>
-      <a href="cv/cesar-valenzuela-cv.pdf?v=2026-11-29d" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Abrir en el navegador</a>
-    </div>
   </div>
 </dialog>
 

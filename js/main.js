@@ -2,6 +2,14 @@
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
+// «N casos reales» de la portada: se cuenta en la página (expedientes con data-real), nunca a mano
+const casosReales = document.querySelectorAll('.expediente[data-real]').length;
+document.querySelectorAll('[data-casos-reales]').forEach(el => {
+  if (!casosReales) return;
+  if (el.classList.contains('fact')) el.textContent = casosReales + (casosReales === 1 ? ' caso real' : ' casos reales');
+  el.hidden = false;
+});
+
 // Tema día / noche (el script inline del <head> ya aplicó el inicial)
 const root = document.documentElement;
 const themeBtn = document.querySelector('.theme-btn');
@@ -205,24 +213,6 @@ if (visor && typeof visor.showModal === 'function') {
   });
 }
 
-// CV: el botón "Ver CV" enlaza al PDF (funciona sin JavaScript); aquí abre la vista previa (<dialog>) con
-// las opciones de descargarlo o abrirlo. Esc, la X o clic fuera la cierran
-const visorCv = document.querySelector('.visor-cv');
-const cvAbrir = document.querySelector('.cv-abrir');
-if (visorCv && cvAbrir && typeof visorCv.showModal === 'function') {
-  cvAbrir.setAttribute('aria-haspopup', 'dialog');
-  cvAbrir.addEventListener('click', e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;  // abrir en pestaña nueva sigue funcionando
-    e.preventDefault();
-    visorCv.showModal();
-    visorCv.querySelector('.visor-cerrar').focus();
-  });
-  visorCv.addEventListener('click', e => {
-    if (e.target.closest('.visor-cerrar') || e.target === visorCv) visorCv.close();  // e.target === visorCv: clic en el fondo
-  });
-  visorCv.addEventListener('close', () => cvAbrir.focus());
-}
-
 // Repositorios privados: el botón parece el de GitHub, pero abre a Noir con el libro y la llave.
 // Cuenta los intentos por repositorio en la sesión; desde el tercero, Noir pierde la paciencia.
 const noirLlave = document.querySelector('.noir-llave');
@@ -275,6 +265,7 @@ const NOIR_MAX_HISTORY = 8;  // últimos mensajes que se envían (el Worker acep
 const NOIR_WHATSAPP = '18492674546';
 const NOIR_HINT_KEY = 'noir-hint-shown';  // sessionStorage: el saludo sale una vez por sesión
 const NOIR_HINT_DELAY = 6000;
+const NOIR_HINT_VISIBLE = 6000;  // ms que el saludo queda a la vista
 const NOIR_FIRST_STEP = 'inicio';
 
 // Cada paso: mensaje de Noir, opciones y, si no es el primero, botón "Volver".
@@ -284,8 +275,8 @@ const NOIR_STEPS = {
     message: 'Hola, soy Noir. Estoy aquí para ayudarte. ¿Qué necesitas?',
     options: [
       { label: 'Quiero digitalizar mi negocio', action: 'step', target: 'digitalizar' },
-      { label: 'Tengo un proyecto en mente', action: 'whatsapp', text: 'Hola César, vi tu portafolio y tengo un proyecto en mente que quisiera contarte.' },
-      { label: 'Pedir una cotización', action: 'whatsapp', text: 'Hola César, quisiera una cotización para un proyecto.' },
+      { label: 'Tengo un proyecto en mente', action: 'whatsapp', text: 'Hola Cesar, vi tu portafolio y tengo un proyecto en mente que quisiera contarte.' },
+      { label: 'Pedir una cotización', action: 'whatsapp', text: 'Hola Cesar, quisiera una cotización para un proyecto.' },
       { label: 'Ver proyectos', action: 'section', target: 'proyectos' },
       { label: 'Escribir un correo', action: 'email' }
     ]
@@ -294,10 +285,10 @@ const NOIR_STEPS = {
     message: '¡Genial! ¿Qué tipo de solución buscas?',
     back: NOIR_FIRST_STEP,
     options: [
-      { label: 'Página web o menú digital', action: 'whatsapp', text: 'Hola César, vi tu portafolio y me interesa una página web o menú digital para mi negocio.' },
-      { label: 'Sistema de ventas e inventario', action: 'whatsapp', text: 'Hola César, vi tu portafolio y me interesa un sistema para controlar las ventas y el inventario de mi negocio.' },
-      { label: 'Base de datos o automatización', action: 'whatsapp', text: 'Hola César, vi tu portafolio y me interesa organizar la información de mi negocio o automatizar procesos.' },
-      { label: 'Revisión de seguridad', badge: 'Próximamente', action: 'whatsapp', text: 'Hola César, vi tu portafolio y me interesa una revisión de seguridad para mi negocio cuando esté disponible.' }
+      { label: 'Página web o menú digital', action: 'whatsapp', text: 'Hola Cesar, vi tu portafolio y me interesa una página web o menú digital para mi negocio.' },
+      { label: 'Sistema de ventas e inventario', action: 'whatsapp', text: 'Hola Cesar, vi tu portafolio y me interesa un sistema para controlar las ventas y el inventario de mi negocio.' },
+      { label: 'Base de datos o automatización', action: 'whatsapp', text: 'Hola Cesar, vi tu portafolio y me interesa organizar la información de mi negocio o automatizar procesos.' },
+      { label: 'Revisión de seguridad', badge: 'Próximamente', action: 'whatsapp', text: 'Hola Cesar, vi tu portafolio y me interesa una revisión de seguridad para mi negocio cuando esté disponible.' }
     ]
   }
 };
@@ -397,7 +388,7 @@ function renderNoirStep(stepId, moveFocus) {
 
 /* --- Chat con IA --- */
 const NOIR_SHORTCUTS = [
-  { label: 'Escribir por WhatsApp', action: 'whatsapp', text: 'Hola César, vi tu portafolio y quisiera hablar contigo sobre un proyecto.' },
+  { label: 'Escribir por WhatsApp', action: 'whatsapp', text: 'Hola Cesar, vi tu portafolio y quisiera hablar contigo sobre un proyecto.' },
   { label: 'Ver proyectos', action: 'section', target: 'proyectos' }
 ];
 const noirHistory = [];  // { role: 'user' | 'assistant', content } solo en memoria
@@ -538,6 +529,8 @@ function scheduleNoirHint() {
     if (noirIsOpen() || noirHintWasShown()) return;
     noirHint.hidden = false;
     markNoirHintShown();
+    // Se va solo a los 6 segundos: en el celular no se queda tapando el texto
+    setTimeout(hideNoirHint, NOIR_HINT_VISIBLE);
   }, NOIR_HINT_DELAY);
   noirHint.querySelector('.noir-hint-close').addEventListener('click', () => {
     hideNoirHint();

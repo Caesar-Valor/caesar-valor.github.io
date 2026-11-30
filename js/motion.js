@@ -25,8 +25,8 @@ const REVEAL = [
   'main > section:not(.hero) > .wrap > h2',
   '.section-intro',
   '.about .photo', '.about .wrap > div:last-child',
-  '.service', '.step', '.expediente > *', '.testimonio', '.cert',
-  '.journey-grid > div', '.skills-grid > div',
+  '.service', '.step', '.expediente > *', '.testimonio', '.cert', '.otro',
+  '.timeline > li', '.skills-grid > div',
   '.contact-direct', '.contact form'
 ].join(',');
 
@@ -37,6 +37,9 @@ function reveal(el) {
     const batch = queue;
     queue = [];
     animate(batch, { opacity: [0, 1], y: [12, 0] }, { duration: 0.35, ease: EASE, delay: stagger(0.05) });
+    // Capturas de los casos: entran con un zoom leve (la imagen se escala dentro de su marco)
+    const imgs = batch.filter(el => el.matches('.expediente > .shot')).flatMap(el => [...el.querySelectorAll('img')]);
+    if (imgs.length) animate(imgs, { scale: [1.04, 1] }, { duration: 0.6, ease: EASE });
   });
   queue.push(el);
 }
@@ -71,8 +74,8 @@ function skillBars() {
 /* ---------- Hover y toque ---------- */
 // Se delega en el documento: las opciones de Noir se crean después
 const PRESS = '.btn, .theme-btn, .menu-btn, .wa-float, .noir-toggle, .noir-option, .noir-back, .socials a';
-const LIFT = '.btn-primary, .btn-ghost, .wa-float, .noir-toggle, .shot, .service, .step';
-const LIFT_CARD = '.shot, .service, .step';  // las tarjetas suben 4px; los botones, 2px
+const LIFT = '.btn-primary, .btn-ghost, .wa-float, .noir-toggle, .shot, .service, .step, .cert, .otro';
+const LIFT_CARD = '.shot, .service, .step, .cert, .otro';  // las tarjetas suben 3px (con sombra suave, en el CSS); los botones, 2px
 
 function interactions() {
   document.addEventListener('pointerdown', e => {
@@ -94,7 +97,7 @@ function interactions() {
   const lift = (e, on) => {
     const el = e.target.closest(LIFT);
     if (!el || el.contains(e.relatedTarget)) return;
-    animate(el, { y: on ? (el.matches(LIFT_CARD) ? -4 : -2) : 0 }, spring(0.35));
+    animate(el, { y: on ? (el.matches(LIFT_CARD) ? -3 : -2) : 0 }, spring(0.35));
   };
   document.addEventListener('pointerover', e => lift(e, true));
   document.addEventListener('pointerout', e => lift(e, false));
