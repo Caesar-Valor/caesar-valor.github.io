@@ -9,8 +9,8 @@
 <title>Cesar Valenzuela · Desarrollador Python</title>
 <meta name="description" content="Desarrollador Python. Páginas web, menús digitales y sistemas a medida para negocios, con enfoque en seguridad.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" type="image/png" href="img/favicon-64.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="img/favicon-64.png?v=2">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <script src="js/theme-init.js"></script>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,7 +22,7 @@
 <nav class="nav" aria-label="Principal">
   <div class="wrap">
     <a href="#inicio" class="brand">
-      <span class="brand-mark"><img src="img/noir-emblema.webp" alt="" width="242" height="280"></span>
+      <span class="brand-mark"><img src="img/noir-emblema.webp?v=2" alt="" width="242" height="280"></span>
       <span class="brand-name">Cesar Valenzuela</span>
     </a>
     <ul class="nav-links">
@@ -98,7 +98,7 @@
 <section class="projects" id="proyectos">
   <div class="wrap">
     <h2>Casos</h2>
-    <p class="section-intro">Tres casos reales, en profundidad. Las cifras salen contando en cada repositorio y las capturas usan datos de prueba.</p>
+    <p class="section-intro">Cuatro casos reales, en profundidad. Las cifras salen contando en cada repositorio y las capturas de los sistemas privados usan datos de prueba.</p>
 
     <!-- data-real: cuenta en «N casos reales» de la portada (main.js) -->
     <article class="expediente" data-real>
@@ -308,6 +308,83 @@
         </dl>
       </aside>
     </article>
+    <!-- data-real: cuenta en «N casos reales» de la portada (main.js) -->
+    <article class="expediente flip" data-real>
+      <figure class="shot shot-img galeria" data-noir="Un solo QR para todas las mesas y la carta siempre al día. Hasta desde aquí huele a café. || Cambian un precio y cambia en la carta y en la TV a la vez. Ni un menú contradiciendo al otro: así me gusta.">
+        <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <a class="zoom" href="img/fecafe-tv.webp" data-w="1920" data-h="1080"><img src="img/fecafe-tv-mini.webp" alt="Pantalla del video del menú para la TV del local: sándwiches con sus precios a la izquierda y la foto a la derecha" width="1200" height="675" loading="lazy"></a>
+        <ul class="galeria-lista">
+          <li><a class="galeria-item" href="img/fecafe-carta-1.webp" data-w="780" data-h="1560"><img src="img/fecafe-carta-1-mini.webp" alt="La carta en el celular, abierta desde el QR de la mesa: logo, estado Abierto, buscador y categorías" width="240" height="480" loading="lazy"></a></li>
+          <li><a class="galeria-item" href="img/fecafe-carta-2.webp" data-w="780" data-h="1560"><img src="img/fecafe-carta-2-mini.webp" alt="Bebidas calientes con su foto, sus precios y el botón para agregar cada una" width="240" height="480" loading="lazy"></a></li>
+          <li><a class="galeria-item" href="img/fecafe-ficha.webp" data-w="780" data-h="1560"><img src="img/fecafe-ficha-mini.webp" alt="Ficha del Latte: precio, extras opcionales como tipo de leche o syrup, cantidad y total en el botón" width="240" height="480" loading="lazy"></a></li>
+          <li><a class="galeria-item" href="img/fecafe-lista.webp" data-w="780" data-h="1560"><img src="img/fecafe-lista-mini.webp" alt="Mi lista en la mesa: productos elegidos con su cantidad y el total, para mostrársela al mesero" width="240" height="480" loading="lazy"></a></li>
+        </ul>
+        <figcaption class="galeria-nota">La carta real, en modo mesa, y una pantalla del video para la TV.</figcaption>
+      </figure>
+      <div class="expediente-body">
+        <p class="expediente-num">Expediente 04 · Caso real</p>
+        <h3>Fec@fe: carta digital con QR y menú para las pantallas del local</h3>
+        <div class="caso">
+          <div class="caso-bloque">
+            <h4>El problema</h4>
+            <p>Fec@fe, panadería artesanal y café, tenía su menú en PDF. Necesitaba una carta que se abriera desde el QR de las mesas, que fuera fácil de mantener al día con los precios de la caja y un menú para las pantallas del local.</p>
+          </div>
+          <div class="caso-bloque">
+            <h4>La solución</h4>
+            <p>Una carta web con buscador, categorías con foto y ficha de cada producto con sus extras. Un solo QR sirve para todas las mesas: ahí el cliente arma «Mi lista» para mostrársela al mesero, y en la web normal el pedido sale por WhatsApp. Además, un video de 90 segundos para la TV que se genera con los mismos precios de la carta.</p>
+          </div>
+        </div>
+        <ul class="cifras" aria-label="El proyecto en cifras">
+          <li><span class="cifra-num">14</span> <span class="cifra-txt">categorías</span></li>
+          <li><span class="cifra-num">106</span> <span class="cifra-txt">productos en la carta</span></li>
+          <li><span class="cifra-num">1</span> <span class="cifra-txt">QR para todas las mesas</span></li>
+          <li><span class="cifra-num">7</span> <span class="cifra-txt">pantallas en el video de la TV</span></li>
+        </ul>
+        <figure class="arq">
+          <figcaption>Arquitectura</figcaption>
+          <ol class="arq-pasos" aria-label="Arquitectura de la carta de Fec@fe, de izquierda a derecha">
+            <li><b>Datos</b><span>un archivo con la carta y los precios de la caja</span></li>
+            <li><b>Carta web</b><span>HTML, CSS y JavaScript, sin frameworks · sitio estático</span></li>
+            <li><b>QR de las mesas</b><span>la misma carta en modo mesa, con «Mi lista»</span></li>
+            <li><b>Video de la TV</b><span>Playwright y ffmpeg generan el MP4 con esos precios</span></li>
+          </ol>
+        </figure>
+        <div class="caso">
+          <div class="caso-bloque">
+            <h4>Lo que aprendí</h4>
+            <p>Que la web y la TV lean los mismos datos evita tener dos menús que se contradigan: cuando el dueño pide cambiar un precio u ocultar un producto, se cambia en un solo lugar.</p>
+          </div>
+        </div>
+        <figure class="testimonio testimonio-caso">
+        <blockquote>
+          <p>De verdad que estoy muy contento con el trabajo que nos hizo César en Fec@fe. Un joven muy educado, responsable y que sabe lo que hace. Tanto el menú de las pantallas como el del QR quedaron excelentes. Lo recomiendo al 100 % y le deseo mucho éxito.</p>
+        </blockquote>
+        <figcaption class="testimonio-head">
+          <span class="avatar" aria-hidden="true">AH</span>
+          <span>
+            <cite class="testimonio-name">Aldo Hernández</cite>
+            <span class="testimonio-biz">Dueño de Fec@fe</span>
+          </span>
+        </figcaption>
+      </figure>
+        <div class="project-links">
+          <a class="btn btn-primary" href="https://caesar-valor.github.io/fecafe-web/public/?mesa" target="_blank" rel="noopener">Ver la carta<span class="sr-only"> de Fec@fe (se abre en una pestaña nueva)</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Caesar-Valor/fecafe-web" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            Ver código en GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
+        </div>
+      </div>
+      <aside class="ficha" aria-label="Ficha técnica: Fec@fe, carta digital con QR y menú para las pantallas del local">
+        <p class="ficha-title">Ficha técnica</p>
+        <dl>
+          <div><dt>Rol</dt><dd>Diseño y desarrollo completo</dd></div>
+          <div><dt>Duración</dt><dd>sep – dic 2026 · entregado</dd></div>
+          <div><dt>Stack</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Playwright</li><li>ffmpeg</li></ul></dd></div>
+          <div><dt>Código</dt><dd>Público · GitHub</dd></div>
+        </dl>
+      </aside>
+    </article>
 
     <h3 class="otros-titulo">Otros proyectos</h3>
     <div class="otros-grid">
@@ -504,7 +581,7 @@
   <div class="wrap">
     <p class="footer-brand">
       <span>© <span id="year"></span> Cesar Valenzuela</span>
-      <img class="footer-mark" src="img/noir-emblema.webp" alt="" width="242" height="280" loading="lazy">
+      <img class="footer-mark" src="img/noir-emblema.webp?v=2" alt="" width="242" height="280" loading="lazy">
     </p>
   </div>
 </footer>
@@ -543,7 +620,7 @@
 <!-- Panel del asistente de Noir  -->
 <div class="noir-panel" id="noir-panel" role="dialog" aria-labelledby="noir-title" aria-describedby="noir-sub" hidden>
   <header class="noir-head">
-    <span class="noir-avatar"><img src="img/noir-emblema.webp" alt="" width="242" height="280" loading="lazy"></span>
+    <span class="noir-avatar"><img src="img/noir-avatar.webp" alt="" width="242" height="280" loading="lazy"></span>
     <div>
       <p class="noir-name" id="noir-title">Noir</p>
       <p class="noir-sub" id="noir-sub">Asistente automático de Cesar Valenzuela</p>
@@ -594,7 +671,7 @@
   <div class="visor-info">
     <!-- Noir examina la captura con su lupa y la comenta (data-noir de la figura del expediente) -->
     <div class="visor-noir" hidden>
-      <img src="img/noir-lupa-visor.webp" alt="" width="160" height="187">
+      <img src="img/noir-lupa-visor.webp?v=2" alt="" width="160" height="187">
       <p class="visor-noir-globo"><span class="visor-noir-quien">Noir</span> <span class="visor-noir-texto"></span></p>
     </div>
     <p id="visor-texto" class="visor-texto"></p>
@@ -603,7 +680,7 @@
 
 <!-- Aviso de repositorio privado: Noir guarda la llave. main.js elige el mensaje según los intentos -->
 <dialog class="noir-llave" aria-labelledby="noir-llave-texto">
-  <img class="noir-llave-img" src="img/noir-libro.webp" alt="" width="543" height="857" loading="lazy">
+  <img class="noir-llave-img" src="img/noir-libro.webp?v=2" alt="" width="273" height="431" loading="lazy">
   <div class="noir-llave-cuerpo">
     <p class="noir-llave-quien">Noir</p>
     <p id="noir-llave-texto" class="noir-llave-texto"></p>
