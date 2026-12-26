@@ -330,6 +330,13 @@ main > section + section::after {
 .expediente[hidden] { display: none; }
 .expediente.is-last { border-bottom: 0; padding-bottom: 0; }
 .expediente.flip { grid-template-columns: 1fr 1.1fr; grid-template-areas: "body shot" "body ficha"; }
+/* Expediente con video vertical (Fec@fe): va entre las capturas y la ficha */
+.expediente:has(> .caso-video) { grid-template-areas: "shot body" "video body" "ficha body"; grid-template-rows: auto auto 1fr; }
+.expediente.flip:has(> .caso-video) { grid-template-areas: "body shot" "body video" "body ficha"; }
+.caso-video { grid-area: video; margin: 0; text-align: center; }
+.caso-video video { display: block; width: min(100%, 300px); height: auto; aspect-ratio: 9 / 16; margin: 0 auto .8rem; background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-md); }
+.caso-video figcaption { max-width: 42ch; margin: 0 auto; font-size: .88rem; line-height: 1.55; color: var(--muted); }
+.caso-video b { display: block; color: var(--text); font-weight: 600; }
 .expediente > .shot { grid-area: shot; align-self: start; }
 .expediente-body { grid-area: body; }
 .ficha { grid-area: ficha; align-self: start; }
@@ -1042,6 +1049,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .skills-grid { grid-template-columns: 1fr 1fr; }
   .expediente,
   .expediente.flip { grid-template-columns: 1fr; grid-template-areas: "shot" "body" "ficha"; grid-template-rows: auto; }
+  .expediente:has(> .caso-video),
+  .expediente.flip:has(> .caso-video) { grid-template-areas: "shot" "video" "body" "ficha"; grid-template-rows: auto; }
   .contact .wrap { grid-template-columns: 1fr; gap: 3rem; }
   .steps { grid-template-columns: repeat(2, 1fr); }
 }

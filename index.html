@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <!-- Seguridad: solo se cargan recursos del propio sitio; el formulario solo envía a Formspree -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://*.workers.dev; form-action https://formspree.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src https://*.workers.dev; form-action https://formspree.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cesar Valenzuela · Desarrollador Python</title>
 <meta name="description" content="Desarrollador Python. Páginas web, menús digitales y sistemas a medida para negocios, con enfoque en seguridad.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" type="image/png" href="img/favicon-64.png?v=2">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" href="img/favicon-64.png?v=3">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
 <script src="js/theme-init.js"></script>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
@@ -318,8 +318,19 @@
           <li><a class="galeria-item" href="img/fecafe-carta-2.webp" data-w="780" data-h="1560"><img src="img/fecafe-carta-2-mini.webp" alt="Bebidas calientes con su foto, sus precios y el botón para agregar cada una" width="240" height="480" loading="lazy"></a></li>
           <li><a class="galeria-item" href="img/fecafe-ficha.webp" data-w="780" data-h="1560"><img src="img/fecafe-ficha-mini.webp" alt="Ficha del Latte: precio, extras opcionales como tipo de leche o syrup, cantidad y total en el botón" width="240" height="480" loading="lazy"></a></li>
           <li><a class="galeria-item" href="img/fecafe-lista.webp" data-w="780" data-h="1560"><img src="img/fecafe-lista-mini.webp" alt="Mi lista en la mesa: productos elegidos con su cantidad y el total, para mostrársela al mesero" width="240" height="480" loading="lazy"></a></li>
+          <li><a class="galeria-item" href="img/fecafe-panel-inicio.webp" data-w="780" data-h="1560"><img src="img/fecafe-panel-inicio-mini.webp" alt="Panel de precios en el celular: buscador, filtros de agotados y ocultos, y las categorías de la carta" width="240" height="480" loading="lazy"></a></li>
+          <li><a class="galeria-item" href="img/fecafe-panel-editar.webp" data-w="780" data-h="1560"><img src="img/fecafe-panel-editar-mini.webp" alt="Bebidas calientes en el panel: precios editables, con el precio anterior a la vista y el botón para revisar los cambios" width="240" height="480" loading="lazy"></a></li>
+          <li><a class="galeria-item" href="img/fecafe-panel-revisar.webp" data-w="780" data-h="1560"><img src="img/fecafe-panel-revisar-mini.webp" alt="Revisar cambios antes de publicar: el precio de antes y el nuevo de cada producto" width="240" height="480" loading="lazy"></a></li>
+          <li><a class="galeria-item" href="img/fecafe-panel-historial.webp" data-w="780" data-h="1560"><img src="img/fecafe-panel-historial-mini.webp" alt="Historial del panel: qué precios cambiaron, cuándo, y el botón para deshacer" width="240" height="480" loading="lazy"></a></li>
         </ul>
-        <figcaption class="galeria-nota">La carta real, en modo mesa, y una pantalla del video para la TV.</figcaption>
+        <figcaption class="galeria-nota">La carta real, en modo mesa, una pantalla del video para la TV y el panel de precios, con cambios de prueba.</figcaption>
+      </figure>
+      <figure class="caso-video">
+        <video controls playsinline preload="none" poster="img/menu-panel-poster.webp" width="720" height="1280" aria-label="Video: ¿Otra vez a imprimir el menú? Cómo se cambia un precio desde el panel">
+          <source src="video/menu-panel.mp4" type="video/mp4">
+          <a href="video/menu-panel.mp4">Ver el video del panel</a>
+        </video>
+        <figcaption><b>¿Otra vez a imprimir el menú?</b> El panel en 47 segundos: cambiar un precio, marcar un agotado, cambiar una foto y deshacer. Con un negocio de ejemplo.</figcaption>
       </figure>
       <div class="expediente-body">
         <p class="expediente-num">Expediente 04 · Caso real</p>
@@ -332,6 +343,7 @@
           <div class="caso-bloque">
             <h4>La solución</h4>
             <p>Una carta web con buscador, categorías con foto y ficha de cada producto con sus extras. Un solo QR sirve para todas las mesas: ahí el cliente arma «Mi lista» para mostrársela al mesero, y en la web normal el pedido sale por WhatsApp. Además, un video de 90 segundos para la TV que se genera con los mismos precios de la carta.</p>
+            <p>Para no volver a imprimir el menú, la carta tiene su propio panel: desde el teléfono se cambian precios, descripciones y fotos, se agregan productos o se marcan agotados. Se revisa, se publica y en un minuto se ve en la carta, con el mismo QR. Cada cambio queda en el historial y la última publicación se puede deshacer.</p>
           </div>
         </div>
         <ul class="cifras" aria-label="El proyecto en cifras">
@@ -343,7 +355,8 @@
         <figure class="arq">
           <figcaption>Arquitectura</figcaption>
           <ol class="arq-pasos" aria-label="Arquitectura de la carta de Fec@fe, de izquierda a derecha">
-            <li><b>Datos</b><span>un archivo con la carta y los precios de la caja</span></li>
+            <li><b>Panel de precios</b><span>React y una API en Cloudflare Workers, con acceso protegido</span></li>
+            <li><b>Datos</b><span>base D1 (SQLite) con la carta, los precios y el historial</span></li>
             <li><b>Carta web</b><span>HTML, CSS y JavaScript, sin frameworks · sitio estático</span></li>
             <li><b>QR de las mesas</b><span>la misma carta en modo mesa, con «Mi lista»</span></li>
             <li><b>Video de la TV</b><span>Playwright y ffmpeg generan el MP4 con esos precios</span></li>
@@ -380,8 +393,8 @@
         <dl>
           <div><dt>Rol</dt><dd>Diseño y desarrollo completo</dd></div>
           <div><dt>Duración</dt><dd>sep – dic 2026 · entregado</dd></div>
-          <div><dt>Stack</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Playwright</li><li>ffmpeg</li></ul></dd></div>
-          <div><dt>Código</dt><dd>Público · GitHub</dd></div>
+          <div><dt>Stack</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>TypeScript</li><li>Hono</li><li>Cloudflare Workers</li><li>D1</li><li>Playwright</li><li>ffmpeg</li></ul></dd></div>
+          <div><dt>Código</dt><dd>Carta pública en GitHub · panel privado</dd></div>
         </dl>
       </aside>
     </article>
